@@ -16,3 +16,5 @@ messages = [
 	Implement your solution in batch mode for efficient inference.
 	
 
+- TD où faut se mesurer au modèle: qui trouve la réponse le plus vite ?
+

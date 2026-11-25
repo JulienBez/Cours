@@ -1,4 +1,5 @@
-- le CM4 a duré 45 minutes, le rallonger
-- le CM1 a duré 1 heure, le rallonger
+- le CM4 a duré 45 minutes, le rallonger => parler des vecteurs comme coordonnées sur un espace à N dimensions => on peut placer un vecteur dans une figure
+- le CM1 a duré 1 heure, le rallonger => manque un exercice pour illustrer la difficulté de traiter des langues => plus d'exemples de phénomènes ? Une slide avec à chaque item une démo au tableau ?
+- CM3 = celui qui s'est le moins bien passé, faire jonction plus claire entre linguistique et techniques TAL ==> Exercice : si je vous donne un texte à traiter, vous avez envie de faire quoi avec (exo après avoir vu les niveaux linguistiques) => de le couper en mot et en phrases, d'avoir les formes canoniques, d'obtenir des indices sur sa structure, ...
 - CM5 => ajouter exercice sur quelle approche pour quelle tâche (en reprenant tâches du CM2)
   + expliquer qu'on peut utiliser en tandem des approches

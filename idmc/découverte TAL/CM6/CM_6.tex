@@ -1,0 +1,1016 @@
+\documentclass[serif, aspectratio=169]{beamer}
+%\documentclass[serif]{beamer}  % for 4:3 ratio
+
+\usepackage[T1]{fontenc} 
+\usepackage[utf8]{inputenc}
+\usepackage{fourier} % see "http://faq.ktug.org/wiki/uploads/MathFonts.pdf" for other options
+\usepackage{hyperref}
+\usepackage{latexsym,amsmath,xcolor,multicol,booktabs,calligra}
+\usepackage{graphicx,pstricks,listings,stackengine}
+\usepackage{lipsum}
+\usepackage{../HKUSTstyle}
+
+%imports customs%
+\usepackage{caption}    % for subfigures
+\usepackage{subcaption} % for subfigures
+\usepackage{ragged2e}
+\usepackage{booktabs,makecell}
+\usepackage{colortbl}
+\usepackage{multirow}
+\usepackage{cite}
+\usepackage{tcolorbox}
+\usepackage[sort,authoryear]{natbib}
+
+\author{Julien Bezançon}
+
+\title{Découverte du Traitement Automatique des Langues}
+\subtitle{CM 6~: Évaluation des approches}
+
+\institute{julien.bezancon@univ-lorraine.fr / \url{https://julienbez.github.io}}
+
+\date{}
+
+% defs
+\def\cmd#1{\texttt{\color{red}\footnotesize $\backslash$#1}}
+\def\env#1{\texttt{\color{blue}\footnotesize #1}}
+
+% set colors
+\definecolor{hkustyellow}{RGB}{167, 131, 55}
+\definecolor{hkustblue}{RGB}{0, 56, 116}
+\definecolor{hkustred}{RGB}{209, 51, 59}
+
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\bfseries\color{deepblue},
+    emphstyle=\ttfamily\color{deepred},    % Custom highlighting style
+    stringstyle=\color{deepgreen},
+    numbers=left,
+    numberstyle=\small\color{halfgray},
+    rulesepcolor=\color{red!20!green!20!blue!20},
+    frame=shadowbox,
+}
+
+\begin{document} %  --- --- --- --- --- --- --- --- --- --- --- --- 
+
+\begin{frame}[noframenumbering,plain]
+    \titlepage
+    \vspace*{-0.6cm}
+    \begin{figure}[htpb]
+        \begin{center}
+            \hspace{0.3cm}
+            \includegraphics[width=0.7\columnwidth]{../../../IMAGES/loria_idmc.png}
+        \end{center}
+    \end{figure}
+\end{frame}
+
+% \begin{frame}    
+%     \tableofcontents[sectionstyle=show,
+%     subsectionstyle=show/shaded/hide,
+%     subsubsectionstyle=show/shaded/hide]
+% \end{frame}
+
+\section{Avant de commencer...}
+
+\begin{exoframe}{}
+    \begin{center}
+        \Large
+        De quoi avons-nous discuté lors du derniers cours ? \\
+        Avez-vous des questions ?
+    \end{center}
+\end{exoframe}
+
+\begin{frame}{Doggy bag du dernier cours}
+    \begin{minipage}{0.45\columnwidth}
+        \begin{block}{Approches à base de règles}
+            \begin{itemize}
+                \item Basées sur la linguistique 
+                \item Très interprétables
+            \end{itemize}
+        \end{block}
+        \vfill
+        \begin{block}{Approches statistiques}
+            \begin{itemize}
+                \item Paterne~: régulier et fréquent
+                \item Vectorisation des données
+            \end{itemize}
+        \end{block}
+        \vfill
+        \begin{block}{Approches neuronales}
+            \begin{itemize}
+                \item BEAUCOUP de données
+                \item BEAUCOUP de calculs
+            \end{itemize}
+        \end{block}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\columnwidth}
+        \begin{figure}
+            \includegraphics[width=0.9\columnwidth]{../../../FIGURES/divers/doggybag.jpg}
+        \end{figure}
+    \end{minipage}
+\end{frame}
+
+\section{Introduction à l'évaluation}
+
+\begin{frame}{Évaluer des approches}
+    \begin{block}{Pourquoi ?}
+        \begin{itemize}
+            \item Savoir à quel point l'approche est efficace
+            \item Identifier les faiblesses de l'approche
+            \item La comparer à d'autres approches
+        \end{itemize}
+    \end{block}
+    \vfill
+    \begin{block}{Comment ?}
+        \begin{itemize}
+            \item Analyser les sorties obtenues
+            \item Calculer des métriques
+            \item Comparer les résultats à une référence
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+%slide intro: à quoi sa sert d'évaluer une approche ?
+%- savoir à quel point elle marche bien
+%- savoir où elle marche moins bien
+%- la comparer à d'autres approches
+%comment on évalue une approche ?
+%- on compare les résultats à une base/expertise
+%- on analyse les sorties
+%- on calcule des métriques
+
+\begin{frame}{Avec des chats...}
+    \begin{center}
+        \Large
+        Deux classes~: "chat" ou "pas chat". \\
+        Objectif~: classifier des images de chats.
+    \end{center}
+    \vfill
+    \begin{minipage}{0.50\columnwidth}
+        \begin{block}{Quatre types de résultats}
+            \begin{itemize}
+                \item Vrai positif (VP)
+                \begin{itemize}
+                    \item un chat est classifié dans "chat"
+                \end{itemize}
+                \vfill
+                \item Vrai négatif (VN)
+                \begin{itemize}
+                    \item un chien est classifié dans "pas chat"
+                \end{itemize}
+                \vfill
+                \item Faux positif (FP)
+                \begin{itemize}
+                    \item un chien est classifié dans "chat"
+                \end{itemize}
+                \vfill
+                \item Faux négatif (FN)
+                \begin{itemize}
+                    \item un chat est classifié dans "pas chat"
+                \end{itemize}
+                \vfill
+            \end{itemize}
+        \end{block}
+    \end{minipage}
+    \hfill
+    \pause
+    \begin{minipage}{0.40\columnwidth}
+        \begin{table}
+            \hspace{-1cm}
+            \renewcommand{\arraystretch}{1.5}
+            \begin{tabular}{l|l|c|c|}
+                \cline{2-4}
+                \parbox[t]{4mm}{\multirow{3}{*}{\rotatebox[origin=c]{90}{predictions}}} 
+                &          & chat & pas chat \\
+                \cline{2-4}
+                & chat     & 31   & 10       \\
+                \cline{2-4}
+                & pas chat & 7    & 50       \\
+                \cline{2-4}
+                \multicolumn{1}{c}{} & \multicolumn{3}{c}{True\_labels} \\
+            \end{tabular}
+        \end{table}
+    \end{minipage}
+\end{frame}
+
+%exemple du dernier cours: les chats et les chiens
+%tâche : dire si on a une image de chats ou pas
+%quatre type d'erreur:
+%- vrai positif (VP) - chat dans chat, chien dans "pas chat"
+%- vrai négatif (VN) - dromadaire dans "pas chat"
+%- faux positif (FP) - dromadaire dans "chat"
+%- faux négatif (FN) - chat dans "pas chat"
+%on va comparer les résultats du système avec une vérité de terrain ou un gold standard (expliquer brièvement)
+
+\begin{exoframe}{Exercice}
+    \begin{block}{Consignes}
+        \begin{itemize} \color{white}
+            \item Trois classes~: "chat", "chien" et "autre"
+            \item Objectif~: classifier des images d'animaux
+        \end{itemize}
+    \end{block}
+    \vfill
+    \begin{block}{Quel type de résultat ?}
+        \begin{itemize} \color{white}
+            \item chat classifié comme "chat" ? \only<2->{$\Rightarrow$ VP}
+            \item baleine dans "autre" ? \only<2->{$\Rightarrow$ VP}
+            \item chien dans "chat" ?
+            \only<2->{
+                \begin{itemize} \color{white}
+                    \item classe "chat"~: FN
+                    \item classe "chien"~: FP
+                \end{itemize}
+            }
+        \end{itemize}
+    \end{block}
+    \vfill
+    \only<3->{
+        \begin{center}
+            \Large
+            Les types de résultats sont calculés pour chaque classe.
+        \end{center}
+    }
+\end{exoframe}
+
+%exercice: trois classes: chats, chiens et autres
+%si chat dans chat, c'est quoi ? 
+%dromadaire dans autre ?
+%chat dans chien ?
+%- focus sur cat chat: c'est un FN
+%- focus sur cat chien: c'est un FP
+%LES TYPES D'ERREURS SONT CALCULES POUR CHAQUE CATEGORIE, SEPAREMENT
+
+\begin{frame}{Compter les types de résultats}
+    \begin{table}
+        \hspace{-1cm}
+        \renewcommand{\arraystretch}{1.5}
+        \begin{tabular}{l|l|c|c|c|}
+            \cline{2-5}
+            \parbox[t]{4mm}{\multirow{4}{*}{\rotatebox[origin=c]{90}{predictions}}} 
+            &         & chat & chien & autre  \\
+            \cline{2-5}
+            & chat    & 31   & 10    & 5      \\
+            \cline{2-5}
+            & chien   & 7    & 50    & 4      \\
+            \cline{2-5}
+            & autre   & 2    & 6     & 85     \\
+            \cline{2-5}
+            \multicolumn{1}{c}{} & \multicolumn{4}{c}{True\_labels} \\
+        \end{tabular}
+    \end{table}
+\end{frame}
+
+\begin{frame}{Matrice de confusion I}
+    \begin{figure}
+        \hspace{1cm}
+        \includegraphics[width=0.7\columnwidth]{../../../FIGURES/découverte_tal/matrices_confusion/matrice_1.png}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{Matrice de confusion II}
+    \begin{figure}
+        \hspace{1cm}
+        \includegraphics[width=0.7\columnwidth]{../../../FIGURES/découverte_tal/matrices_confusion/matrice_2.png}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{Matrice de confusion III}
+    \begin{figure}
+        \hspace{1cm}
+        \includegraphics[width=0.7\columnwidth]{../../../FIGURES/découverte_tal/matrices_confusion/matrice_3.png}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{Matrice de confusion IV}
+    \begin{figure}
+        \hspace{1cm}
+        \includegraphics[width=0.7\columnwidth]{../../../FIGURES/découverte_tal/matrices_confusion/matrice_4.png}
+    \end{figure}
+\end{frame}
+
+%slide matrice de confusion avec les catégories
+%passer d'un tableau de comptage à une heatmap
+%- permet de compter le nombre de chaque élément
+%montrer sur plusieurs slides plusieurs types de matrices
+%demander à chaque fois qu'est-ce qu'elle permet de dire sur les res
+%matrice normale => la diagonale marche bien
+%matrice cheloue => rien ne marche bien, bruit partout
+%matrice maniac => une seule ligne s'active
+%jeu de données pbmatique ? => une seule colonne s'active
+
+\begin{frame}{Un exemple en recherche d'information...}
+    \begin{minipage}{0.35\columnwidth}
+        \begin{figure}
+            \includegraphics[width=1\columnwidth]{../../../FIGURES/découverte_tal/bruit_silence.png}
+        \end{figure}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.55\columnwidth}
+        \begin{block}{Objectifs~:}
+            \begin{itemize}
+                \item Renvoyer de bons résultats
+                \item Minimiser les mauvaix résultats
+                \item Encadré rouge~: résultats retenus (top-k)
+            \end{itemize}
+        \end{block}
+        \vfill
+        \begin{block}{Identifiez...}
+            \begin{itemize}
+                \item Un vrai positif
+                \item Un faux positif \only<2->{$\Rightarrow$ \textbf{bruit}}
+                \item Un vrai négatif
+                \item Un faux négatif \only<2->{$\Rightarrow$ \textbf{silence}}
+            \end{itemize}
+        \end{block}
+    \end{minipage}
+\end{frame}
+
+%en recherche d'information...
+%montrer schéma 20 results et les 5 premiers sont dans un encadré
+%ce qui nous intéresse le plus, c'est à quel point le système remonte de bon résultats et ignore les mauvais résultats
+%on va donc se focus sur les erreurs, les faux positifs et les faux négatifs
+%dans ce domaine, on parle de bruit (faux positifs) et de silence (faux négatifs), et le but est de les minimiser (le moins de bruit et le moins de silence possible)
+
+%%%%
+
+\section{Rappel, précision et F-score}
+
+\begin{frame}{De la matrice aux métriques}
+    \begin{block}{Matrices de confusion}
+        \begin{itemize}
+            \item Très visuelles
+            \item Indiquent où sont les erreurs
+            \item MAIS comparaisons moins triviale
+        \end{itemize}
+    \end{block}
+    \vfill
+    \begin{block}{Métriques d'évaluation}
+        \begin{itemize}
+            \item On a 4 types de résultats (VP, FP, VN, FN)
+            \item On peut calculer rappel et précision
+            \item Facilite les comparaisons
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+%rappel, précision
+%on a maintenant 4 types d'erreurs possibles, on les compte pour chaque catégorie sur laquelle on travaille
+%SAUF QUE une heatmap, c'est pas pratique
+%- très visuel mais on en retient pas grand chose
+%- on a pas de chiffre précis
+%IDEE: UTILISER DES MESURES COMBINANT CES TYPES D'ERREUR 
+
+\begin{frame}{Rappel}
+    \begin{tcolorbox}
+        Le rappel indique la quantité d'éléments attribués à une catégorie par rapport au nombre total d'éléments appartenant à cette catégorie.
+    \end{tcolorbox}
+    \begin{center}
+        \Large
+        \begin{equation*}
+            rappel = \frac{VP}{VP + FN} 
+        \end{equation*}
+    \end{center}
+    \vfill
+    \begin{block}{}
+        \begin{itemize}
+            \item Compris entre 0 et 1
+            \item Si rappel $\approx$ 0~: peu d'élements de la catégorie retrouvés
+            \item Si rappel $\approx$ 1~: beaucoup d'élements de la catégorie retrouvés
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+%rappel
+% VP / (FN + VP)
+% indique la quantité d'éléments attribué à la catégorie par rapport au nombre total d'éléments appartenant à cette catégorie
+% plus le rappel est haut, (rappel approx 1), plus on a réussi à retrouver d'élements de cette catégorie
+% plus il est bas (rappel approx 0), plus il y a d'éléments de cette catégorie qui n'ont pas été attribués correctement
+%+schema wiki
+
+\begin{frame}{Précision}
+    \begin{tcolorbox}
+        La précision indique la quantité d'éléments correctement attribuée à la catégorie par rapport au nombre total d'éléments attribués à cette catégorie.
+    \end{tcolorbox}
+    \begin{center}
+        \Large
+        \begin{equation*}
+            précision = \frac{VP}{VP + FP} 
+        \end{equation*}
+    \end{center}
+    \vfill
+    \begin{block}{}
+        \begin{itemize}
+            \item Compris entre 0 et 1
+            \item Si rappel $\approx$ 0~: peu d'élements de la catégorie correctement identifiés
+            \item Si rappel $\approx$ 1~: beaucoup d'élements de la catégorie correctement identifiés
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Une autre manière de voir les choses}
+    \begin{figure}
+        \includegraphics[width=0.75\columnwidth]{../../../FIGURES/découverte_tal/rappel_precision_wiki.png}
+        \caption*{Source~:\url{https://fr.wikipedia.org/wiki/Précision_et_rappel}}
+    \end{figure}
+\end{frame}
+
+%précision
+% VP / (VP + FP)
+% indique la quantité d'éléments attribué à la catégorie par rapport au nombre total d'éléments attribués à cette catégorie
+% plus la précision est haute (precision approx 1), plus on a réussi à identifier correctement les éléments de cette catégorie
+% plus elle est basse (precision approx 0), plus il y a d'éléments d'autres catégories attribués à cette catégorie
+
+%pour résumer...
+%on passe d'une matrice de confusion à deux mesures
+%faire slide avec matrice d'un coté et tableau de mesures de l'autre
+
+% \begin{exoframe}{Exercice}
+%     \begin{block}{Comment interprétez-vous les cas suivants ?}
+%         \begin{itemize} \color{white}
+%             \pause
+%             \item Rappel = 100
+%             \pause
+%             \item Précision = 100
+%             \pause
+%             \item Rappel = 100 et précision = 10
+%             \pause
+%             \item Rappel = 10 et précision = 100
+%             \pause
+%             \item rappel = 50 et précision = 50
+%         \end{itemize}
+%     \end{block}
+%     \vfill
+%     \begin{center}
+%         \Large
+%         Bonne pratique~: TOUJOURS donner les valeurs \\ des deux métriques.
+%     \end{center}
+% \end{exoframe}
+
+%exercice:
+%si rappel = 100 et précision = 10, ça veut dire quoi ? 
+%si precision = 100 et rappel = 10, ça veut dire quoi ? 
+%si precision = 50 et rappel = 50, ça veut dire quoi ? 
+%montrer avec diagramme ?
+
+\begin{frame}{Une métrique pour les gouverner toutes~: le F-score}
+        \begin{tcolorbox}
+        Le F-score est la mesure qui combine la précision et le rappel. Il s'agit de leur moyenne harmonique.
+    \end{tcolorbox}
+    \begin{center}
+        \Large
+        \begin{equation*}
+            F = 2 * \frac{précision * rappel}{précision + rappel} 
+        \end{equation*}
+    \end{center}
+    \vfill
+    \begin{block}{}
+        \begin{itemize}
+            \item Compris entre 0 et 1
+            \item Si F-score $\approx$ 0~: rappel ou précision (ou les deux) sont bas
+            \item Si F-score $\approx$ 1~: rappel et précision sont hauts
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+%on peut tout ramener à une seule mesure: F-score
+%F = 2* (rappel*precision)/(precision + rappel)
+%=> moyenne harmonique entre rappel et précision
+%on passe d'une matrice à deux mesures à une mesure (faire schéma)
+
+\begin{frame}{Une dernière métrique~: l'exactitude}
+    \begin{tcolorbox}
+        L'exactitude indique la quantité de prédictions correctes sur l'ensemble des éléments évalués. Elle à quel point un système se rapproche de la référence. 
+    \end{tcolorbox}
+    \begin{center}
+        \Large
+        \begin{equation*}
+            exactitude = \frac{VP + VN}{VP + VN + FP + FN}
+        \end{equation*}
+    \end{center}
+    \vfill
+    \begin{block}{}
+        \begin{itemize}
+            \item Comprise entre 0 et 1
+            \item Si exactitude $\approx$ 0~: l'approche fait beaucoup d'erreurs
+            \item Si exactitude $\approx$ 1~: l'approche fait peu d'erreurs
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+%une dernière mesure: l'exactitude
+% avec VP FP VN FN on peut aussi calculer une dernière mesure: l'accurracy
+%acc = (VP+VN)/(VP+VN+FP+FN)
+%mesure à quel point un système se rapproche de la vérité de terrain / du gold standard
+%autre manière de la calculer, sans la faire catégorie par catégorie: nb d'éléments correctement classifiés /nb total d'éléments
+
+%MAINTENANT QUE VOUS SAVEZ EVALUER UNE APPROCHE, ON VA VOIR CE QUE çA DONNE EN PRATIQUE
+
+\begin{exoframe}{Exercice}
+    \begin{block}{Calculez rappel, précision et F-score}
+        \begin{itemize} \color{white}
+            \item VP~: 50
+            \item FP~: 30
+            \item VN~: 20
+            \item FN~: 40
+        \end{itemize}
+    \end{block}
+    \vfill
+    \begin{block}{Calculez l'exactitude}
+        \begin{itemize} \color{white}
+            \item VP~: 30
+            \item FP~: 50
+            \item VN~: 40
+            \item FN~: 20
+        \end{itemize}
+    \end{block}
+\end{exoframe}
+
+\begin{exoframe}{Un exercice qui a du chien}
+    \only<1-5>{
+        \begin{center}
+            Calculez rappel, précision et F-score à partir de cette matrice.
+        \end{center}
+    }
+    \only<1>{
+        \begin{figure}
+            \includegraphics[width=0.6\columnwidth]{../../../FIGURES/découverte_tal/matrices_confusion/matrice_1.png}
+        \end{figure}
+    }
+    \only<2>{
+        \begin{figure}
+            \includegraphics[width=0.6\columnwidth]{../../../FIGURES/découverte_tal/matrices_confusion/matrice_to_metric_1.png}
+        \end{figure}
+    }
+    \only<3>{
+        \begin{figure}
+            \includegraphics[width=0.6\columnwidth]{../../../FIGURES/découverte_tal/matrices_confusion/matrice_to_metric_2.png}
+        \end{figure}
+    }
+    \only<4>{
+        \begin{figure}
+            \includegraphics[width=0.6\columnwidth]{../../../FIGURES/découverte_tal/matrices_confusion/matrice_to_metric_3.png}
+        \end{figure}
+    }
+    \only<5>{
+        \begin{figure}
+            \includegraphics[width=0.6\columnwidth]{../../../FIGURES/découverte_tal/matrices_confusion/matrice_to_metric_4.png}
+        \end{figure}
+    }
+    \only<6>{
+        \begin{center}
+            \Large
+            Les types de résultats sont calculés pour chaque classe. \\
+            De fait, les métriques sont aussi calculées pour chaque classe.
+        \end{center}
+    }
+\end{exoframe}
+
+% TODO: ajouter exercice avec 3 catégories, leur montrer qu'ils doivent calculer métriques pour chaque catégorie et qu'on peut les unifier ensuite.
+
+%%%
+
+\section{L'évaluation en pratique}
+
+\begin{frame}{Problématique}
+    \begin{block}{Plusieurs causes d'ambiguïtés}
+        \begin{itemize}
+            \item Les données
+            \item L'approche utilisée
+            \item Le protocole d'évaluation
+        \end{itemize}
+    \end{block}
+    \vfill
+    \begin{center}
+        \Large
+        Dans les prochaines slides~: \\
+        Plusieurs aspects à considérer lors d'une évaluation.
+    \end{center}
+\end{frame}
+
+%section: l'évaluation en pratique
+
+%TODO: FAIRE AUTREMENT, faire des problèmes rigolos
+
+\begin{frame}{Cas pratique 1~: les résultats son peu fiables}
+    \begin{block}{Avec une approche statistique}
+        \begin{itemize}
+            \item Division du jeu de données (train/test)
+            \item Train~: vectorisation + application de l'approche
+            \item Test~: évaluation sur une partie des données
+            \item Résultats~: rappel = 98, précision = 76
+        \end{itemize}
+    \end{block}
+    \vfill
+    \begin{center}
+        \Large
+        Quel est le problème ici ? \\
+        \pause
+        Que se passe-t-il si je divise mes données autrement ?
+    \end{center}
+\end{frame}
+
+\begin{frame}{Cas pratique 1~: les résultats son peu fiables}
+    \begin{block}{Problématique}
+        \begin{itemize}
+            \item Je peux varier les proportions de train et test
+            \item Je peux varier le contenu de train et test
+            \item Impacte les résultats
+        \end{itemize}
+    \end{block}
+    \vfill
+    \begin{block}{Solution}
+        \begin{itemize}
+            \item Faire une validation croisée
+            \item Calculer les métriques à chaque étape
+            \item Faire une moyenne + un écart-type
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Cas pratique 1~: les résultats son peu fiables}
+    \begin{figure}
+        \includegraphics[width=1\columnwidth]{../../../FIGURES/découverte_tal/cross_validation.png}
+        \caption*{Source~: Shubham Sangole\footnote{\url{https://python.plainenglish.io}}}
+    \end{figure}
+\end{frame}
+
+%TODO: add table avec resultats cross validation + écart type
+
+%cas 1: j'évalue une approche statistique
+%-division du jeu de données initial => train/test
+%- train pour faire les vecteurs et entrainer le modèle
+%- test pour l'évaluer sur des données annotées
+%montrer des résultats random
+%- quel problème ? 
+%- que se passe-t-il si je refais l'expérience en divisant autrement mes données ?
+%montrer d'autres résultats random
+%- que faire pour prendre ça en compte ? => cross validation
+%cross validation: on refait plusieurs fois la même expérience, mais avec des divisions de données différentes
+%on calcule ensuite le F-score moyen avec toutes les runs et on fait déviation standard (écart type)
+
+\begin{frame}{Cas pratique 2~: les résultats sont \textit{trop} bons}
+    \begin{block}{Encore avec une approche statistique}
+        \begin{itemize}
+            \item Division du jeu de données
+            \item \textbf{Validation croisée !}
+            \item Résultats~: rappel = 99, précision = 99
+        \end{itemize}
+    \end{block}
+    \vfill
+    \begin{center}
+        \Large
+        Quel est le problème ici ? \\
+        \pause
+        Mes résultats sont louches...
+    \end{center}
+\end{frame}
+
+\begin{frame}{Cas pratique 2~: les résultats sont \textit{trop} bons}
+    \begin{block}{Plusieurs causes possibles}
+        \begin{itemize}
+            \pause
+            \item La tâche est très simple
+            \item Les données sont très uniformes
+            \pause
+            \vspace{10pt}
+            \item Les partitions train et test sont très similaires
+            \item Le modèle a \textbf{trop} été entraîné sur les données
+        \end{itemize}
+    \end{block}
+    \vfill
+    \begin{center}
+        \Large
+        Quand le modèle a été trop entraîné, on parle \\ de sur-apprentissage (overfitting).
+    \end{center}
+\end{frame}
+
+\begin{frame}{Cas pratique 2~: les résultats sont \textit{trop} bons}
+    \begin{figure}
+        \includegraphics[width=1\columnwidth]{../../../FIGURES/découverte_tal/overfitting.jpg}
+        \caption*{Source~: Strahinja Zivkovic\footnote{\url{https://datahacker.rs}}}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{Cas pratique 2~: les résultats sont \textit{trop} bons}
+    \begin{block}{Encore avec une approche statistique}
+        \begin{itemize}
+            \item Division du jeu de données
+            \item \textbf{Validation croisée !}
+            \item Résultats~: rappel = 99, précision = 99
+        \end{itemize}
+    \end{block}
+    \vfill
+    \begin{block}{Solution}
+        \begin{itemize}
+            \item Ajouter ou retirer des données
+            \item Modifier l'approche utilisée
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+%cas 2: j'évalue ENCORE une approche statistique
+%- division du jeu de données
+%- cross validation
+%montrer des résultats bluffants
+%- ok super, je peux appliquer mon approche maintenant
+%- quand testé sur d'autres données
+%montrer résultats très nuls
+%- overfitting => l'approche s'est trop adaptée aux données utilisées en entrainement => problème assez courant
+
+%solution ? modifier les proportions et le contenu du jeu de données d'entrainement + faire un entrainement moins intensif (régagle de paramètres)
+% comment éviter que ça se produise ? s'évaluer sur des données non-vues (opposées au données vues dans le jeu de données utilisé)
+
+\begin{frame}{Cas pratique 3~: les résultats ne sont pas très bons}
+    \begin{block}{Avec n'importe quelle approche}
+        \begin{itemize}
+            \item Vous appliquez une approche
+            \item Vous faites attention à chaque détail
+            \item Résultats~: rappel = 26, précision = 17
+        \end{itemize}
+    \end{block}
+    \vfill
+    \begin{center}
+        \Large
+        Quel est le problème ici ? \\
+        Mes résultats paraissent faibles...
+    \end{center}
+\end{frame}
+
+\begin{frame}{Cas pratique 3~: les résultats ne sont pas très bons}
+    \begin{minipage}{0.35\columnwidth}
+        \begin{figure}
+            \includegraphics[width=1\columnwidth]{../../../FIGURES/découverte_tal/bruit_silence.png}
+        \end{figure}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.55\columnwidth}
+        \begin{block}{Plusieurs idées}
+            \begin{itemize}
+                \vspace{5pt}
+                \item Évaluer le top-k
+                \item Évaluer un échantillon de chaque classe
+                \vspace{10pt}
+                \item Analyser tous les FP
+                \item Analyser tous les FN
+                \vspace{10pt}
+                \item Analyse linguistique
+            \end{itemize}
+        \end{block}
+        \vfill
+        \begin{center}
+            \Large
+            Et bien d'autres...
+        \end{center}
+    \end{minipage}
+\end{frame}
+
+%cas3: n'importe quelle approche:
+%j'ai obtenu mes métriques, je vois que ça marche pas bien
+%montrer résultats bof
+%comment savoir ce qui cloche ? faire une analyse d'erreur
+%on prend tous les éléments qui ont été mal catégorisés et on regarde s'ils partagent des similarités
+%tiens, tous les chats mal classifiés sont des chats sphinx
+%tiens, j'ai aussi des problèmes avec les labradors
+% ajouter des données / des règles sur ces deux espèces pour améliorer l'approche
+
+%%%
+
+%section limites des métriques
+
+\begin{frame}{Limites des métriques~: le rappel}
+    \begin{block}{Contexte}
+        \begin{itemize}
+            \item 1000 patients
+            \item 5 ont le cancer
+            \item Le modèle prédit que tout le monde a le cancer
+        \end{itemize}
+    \end{block}
+    \vfill
+    \begin{block}{Conséquences sur les métriques}
+        \begin{itemize}
+            \item Rappel = \only<1>{?} \only<2>{100}
+            \item Précision = \only<1>{?} \only<2>{5}
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Limites des métriques~: la précision}
+    \begin{block}{Contexte}
+        \begin{itemize}
+            \item 1000 patients
+            \item Tous ont le cancer
+            \item Le modèle prédit 5 cas de cancer
+        \end{itemize}
+    \end{block}
+    \vfill
+    \begin{block}{Conséquences sur les métriques}
+        \begin{itemize}
+            \item Rappel = \only<1>{?} \only<2>{5}
+            \item Précision = \only<1>{?} \only<2>{100}
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Limites des métriques~: l'exactitude}
+    \begin{block}{Contexte}
+        \begin{itemize}
+            \item 1000 patients
+            \item 1 seul a le cancer
+            \item Le modèle prédit que personne n'a le cancer
+        \end{itemize}
+    \end{block}
+    \vfill
+    \begin{block}{Conséquences sur les métriques}
+        \begin{itemize}
+            \item exactitude = \only<1>{?} \only<2->{99.9}    
+        \end{itemize}
+    \end{block}
+    \vfill
+    \only<3>{
+        \begin{center}
+            \Large
+            Conclusion~: toujours montrer plusieurs métriques !
+        \end{center}
+    }
+\end{frame}
+
+\section{Pour aller plus loin}
+
+\begin{frame}{Une myriade de métriques}
+    \begin{minipage}{0.45\columnwidth}
+        \begin{block}{Traduction automatique}
+            \begin{itemize}
+                \item BLEU 
+                \item ROUGE 
+                \item METEOR
+            \end{itemize}
+        \end{block}
+        \vfill
+        \begin{block}{Recherche d'information}
+            \begin{itemize}
+                \item MMR
+                \item MAP
+                \item NDCG
+            \end{itemize}
+        \end{block}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\columnwidth}
+        \begin{block}{Classification et extraction}
+            \begin{itemize}
+                \item Précision
+                \item Rappel
+                \item F-score
+            \end{itemize}
+        \end{block}
+        \vfill
+        \begin{block}{Traitement de la parole}
+            \begin{itemize}
+                \item WER
+                \item CER
+                \item EM
+            \end{itemize}
+        \end{block}
+    \end{minipage}
+    \vfill
+    \pause
+    \begin{center}
+        \Large
+        Et bien d'autres, souvent propres aux tâches !
+    \end{center}
+\end{frame}
+
+\begin{frame}{Au-delà des performances}
+    \begin{block}{Impact environnemental des approches}
+        \begin{itemize}
+            \item Empreinte carbone (CO2) ?
+            \item Consommation d'eau ?
+            \item Consommation d'électricité ?
+            \item Matériaux rares ?
+        \end{itemize}
+    \end{block}
+    \vfill
+    \begin{block}{Impact social des approches}
+        \begin{itemize}
+            \item Sous-représentation de minorités ?
+            \item Sur-représentation de la majorité ?
+            \item Comment quantifier les biais ?
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Impact environnemental}
+    \begin{figure}
+        \includegraphics[width=0.6\columnwidth]{../../../FIGURES/découverte_tal/impact_environnemental.png}
+        \caption*{Source~: Thèse de Clément Morand}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{Impact social}
+    \only<1>{
+        \begin{figure}
+            \includegraphics[width=0.9\columnwidth]{../../../FIGURES/découverte_tal/biais_2.png}
+            \caption*{ChatGPT, novembre 2026}
+        \end{figure}
+    }
+    \only<2>{
+        \begin{figure}
+            \includegraphics[width=0.9\columnwidth]{../../../FIGURES/découverte_tal/biais_1.png}
+            \caption*{ChatGPT, novembre 2026}
+        \end{figure}
+    }
+\end{frame}
+
+\begin{frame}{Posez-vous des questions !}
+    \begin{block}{À l'heure actuelle}
+        \begin{itemize}
+            \item Métriques centrées sur la performance
+            \begin{itemize}
+                \item invisibilise les autres problématiques
+            \end{itemize}
+            \vfill
+            \item Tests effectués à la chaîne sur des benchmark
+            \begin{itemize}
+                \item problèmes de fiabilité !
+            \end{itemize}
+        \end{itemize}
+    \end{block}
+    \vfill
+    \begin{block}{De plus en plus d'efforts pour...}
+        \begin{itemize}
+            \item Quantifier l'impact environnemental des approches 
+            \item Quantifier l'impact social des approches
+        \end{itemize}
+    \end{block}
+    \vfill
+    \pause
+    \begin{center}
+        \Large
+        Pensez à évaluer tous les aspects de vos approches !
+    \end{center}
+\end{frame}
+
+%limite du rappel
+% 1000 patients, 5 ont le cancer
+% le modèle prédit que tt le monde a le cancer
+% rappel = ??? => 100%
+% MAIS précision = 5%
+
+%limite de la précision
+%1000 patients, 1000 ont le cancer
+% le modèle ne prédit que 10 cas de cancer
+% précision = ??? => 100%
+% MAIS rappel = 1%
+
+%limite de l'exactitude
+% 1000 patients, 1 seul a le cancer
+% le modèle prédit que personne a le cancer
+% exactitude = ??? => 99.9%
+
+%%%
+
+%final exercise
+%3 slides, à chaque slide je leur montre un tableau de résultat et je leur demande de l'interpréter
+
+\begin{exoframe}{Quelques questions}
+    \begin{itemize} \color{white}
+        \item Comment construit-on une référence ?
+        \item Pourquoi divise-t-on un jeu de données en train et test ?
+        \item Que se passe-t-il si une classe à plus de données que les autres ?
+    \end{itemize}
+\end{exoframe}
+
+\begin{frame}{Doggy bag}
+    \begin{minipage}{0.45\columnwidth}
+        \begin{block}{Évaluation}
+            \begin{itemize}
+                \item Matrices de confusion
+                \item Métriques et limites
+            \end{itemize}
+        \end{block}
+        \vfill
+        \begin{block}{Métriques}
+            \begin{itemize}
+                \item Rappel, précision
+                \item Exactitude
+                \item F-score
+            \end{itemize}
+        \end{block}
+        \vfill
+        \begin{block}{Aller plus loin}
+            \begin{itemize}
+                \item Impact environnemental
+                \item Impact social
+            \end{itemize}
+        \end{block}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\columnwidth}
+        \begin{figure}
+            \includegraphics[width=0.9\columnwidth]{../../../FIGURES/divers/doggybag.jpg}
+        \end{figure}
+    \end{minipage}
+\end{frame}
+
+\end{document}
+

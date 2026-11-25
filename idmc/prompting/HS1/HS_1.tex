@@ -1,0 +1,143 @@
+\documentclass[serif, aspectratio=169]{beamer}
+%\documentclass[serif]{beamer}  % for 4:3 ratio
+
+\usepackage[T1]{fontenc} 
+\usepackage[utf8]{inputenc}
+\usepackage{fourier} % see "http://faq.ktug.org/wiki/uploads/MathFonts.pdf" for other options
+\usepackage{hyperref}
+\usepackage{latexsym,amsmath,xcolor,multicol,booktabs,calligra}
+\usepackage{graphicx,pstricks,listings,stackengine}
+\usepackage{lipsum}
+\usepackage{../HKUSTstyle}
+
+%imports customs%
+\usepackage{caption}    % for subfigures
+\usepackage{subcaption} % for subfigures
+\usepackage{ragged2e}
+\usepackage{booktabs,makecell}
+\usepackage{colortbl}
+\usepackage{multirow}
+\usepackage{cite}
+\usepackage{tcolorbox}
+\usepackage[sort,authoryear]{natbib}
+
+\author{Julien Bezançon}
+
+\title{Prompt Engineering}
+\subtitle{LLM for Annotation}
+
+\institute{julien.bezancon@univ-lorraine.fr / \url{https://julienbez.github.io}}
+
+\date{}
+
+% defs
+\def\cmd#1{\texttt{\color{red}\footnotesize $\backslash$#1}}
+\def\env#1{\texttt{\color{blue}\footnotesize #1}}
+
+% set colors
+\definecolor{hkustyellow}{RGB}{167, 131, 55}
+\definecolor{hkustblue}{RGB}{0, 56, 116}
+\definecolor{hkustred}{RGB}{209, 51, 59}
+
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\bfseries\color{deepblue},
+    emphstyle=\ttfamily\color{deepred},    % Custom highlighting style
+    stringstyle=\color{deepgreen},
+    numbers=left,
+    numberstyle=\small\color{halfgray},
+    rulesepcolor=\color{red!20!green!20!blue!20},
+    frame=shadowbox,
+}
+
+\begin{document} %  --- --- --- --- --- --- --- --- --- --- --- --- 
+
+\begin{frame}[noframenumbering,plain]
+    \titlepage
+    \vspace*{-0.6cm}
+    \begin{figure}[htpb]
+        \begin{center}
+            \hspace{0.3cm}
+            \includegraphics[width=0.7\columnwidth]{../../../IMAGES/loria_idmc.png}
+        \end{center}
+    \end{figure}
+\end{frame}
+
+% \begin{frame}    
+%     \tableofcontents[sectionstyle=show,
+%     subsectionstyle=show/shaded/hide,
+%     subsubsectionstyle=show/shaded/hide]
+% \end{frame}
+
+\begin{frame}{On annotations}
+    \begin{block}{What are they ?}
+        \begin{itemize}
+            \item (raw) data generation or labeling
+            \item used to train statistical models
+            \item used to test models and compare them
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{On annotations}
+    \begin{block}{What can they be used for ?}
+        \begin{itemize}
+            \item classification tasks (binary, multilabel)
+            \item calibration (model's confidence in its answer)
+            \item result explanation (how it produced its answer)
+            \item guiding preference learning (align LLMs outputs with human annotation)
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Human annotation limits}
+    \begin{block}{It is costly}
+        \begin{itemize}
+            \item financial cost (annotator compensation)
+            \item time cost (lot of data to annotate)
+            \item mental cost (hard to perform)
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Human annotation limits}
+    \begin{block}{Good annotators are to be found}
+        \begin{itemize}
+            \item annotators with language and cultural background
+            \item annotators with domain specific knowledge
+            \item annotators who are familiar with annotation process
+        \end{itemize}
+    \end{block}
+    \begin{center}
+        \Large
+        Best case: your annotator has several of the above. \\
+        Good annotators will emerge during the annotation process too.
+    \end{center}
+\end{frame}
+
+\begin{frame}{Human annotation limits}
+    \begin{block}{human annotators are biased}
+        \begin{itemize}
+            \item subjectivity in the annotations
+            \item one's annotation on the same data might differ over time
+            \item humans are biased
+        \end{itemize}
+    \end{block}
+    \begin{center}
+        \Large
+        All of the above are also (somewhat) true for LLMs.
+    \end{center}
+\end{frame}
+
+\begin{frame}{Human annotation limits}
+    \begin{block}{annotation can become inconsistent}
+        \begin{itemize}
+            \item the more annotators, the messier the annotations
+            \item annotating the same data over a long period of time can lead to inconsistencies
+            \item inconsistencies lead to performance downgrades
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\end{document}
+
