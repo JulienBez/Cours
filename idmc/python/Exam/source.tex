@@ -1,0 +1,545 @@
+\documentclass[a4paper]{article}
+
+\usepackage[utf8x]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[francais,bloc]{automultiplechoice}
+\RequirePackage{minted2}
+
+\begin{document}
+
+%%% Barême et randomisation des questions (pour chaque étudiant)
+\baremeDefautS{b=1,m=0}
+\setdefaultgroupmode{withoutreplacement}
+
+%%% Questions
+
+\element{examen}{
+\begin{question}{Q1} %VARIABLES
+	Without using a third variable, how do you swap the values of two variables in Python ?
+	\begin{reponses}
+		\bonne{x,y = y,x}
+		\mauvaise{x = y ; y = x}
+		\mauvaise{temp = x then x = y then y = temp}
+		\mauvaise{x + y then y = x then x = y}
+	\end{reponses}
+\end{question}
+}
+
+\element{examen}{
+\begin{questionmult}{Q2} %VARIABLES
+	Which of the following data types is immutable in Python ?
+	\begin{reponses}
+		\bonne{tuple}
+		\mauvaise{list}
+		\mauvaise{set}
+		\mauvaise{dict}
+	\end{reponses}
+\end{questionmult}
+}
+
+\element{examen}{
+\begin{questionmult}{Q3} %SCOPES
+	Which of the following scopes currently exist in Python ?
+	\begin{reponses}
+		\bonne{Local scope}
+		\bonne{Enclosing scope}
+		\bonne{Global scope}
+		\bonne{Built-in scope}
+	\end{reponses}
+\end{questionmult}
+}
+
+\element{examen}{
+\begin{question}{Q4} %OPERATIONS
+	What is the output of the following code ?
+	\inputminted[frame=lines, linenos]{python}{scripts/s1.py}
+	\begin{reponses}
+		\bonne{2}
+		\mauvaise{2.0}
+		\mauvaise{2.5}
+		\mauvaise{3}
+	\end{reponses}
+\end{question}
+}
+
+\element{examen}{
+\begin{question}{Q5} %SLICING
+	What is the output of the following code ?
+	\inputminted[frame=lines, linenos]{python}{scripts/s2.py}
+	\begin{reponses}
+		\bonne{"ell"}
+		\mauvaise{"Hell"}
+		\mauvaise{"hell"}
+		\mauvaise{An error}
+	\end{reponses}
+\end{question}
+}
+
+\element{examen}{
+\begin{question}{Q6} %LOOP
+	What is the output of the following code ?
+	\inputminted[frame=lines, linenos]{python}{scripts/s3.py}
+	\begin{reponses}
+		\bonne{0 1 2 4}
+		\mauvaise{0 1 2 3 4}
+		\mauvaise{0 1 2}
+		\mauvaise{0 1 2 3}
+	\end{reponses}
+\end{question}
+}
+
+\element{examen}{
+\begin{question}{Q7} %CONDITIONS
+	What is the output of the following code ?
+	\inputminted[frame=lines, linenos]{python}{scripts/s4.py}
+	\begin{reponses}
+		\bonne{Greater than 5}
+		\mauvaise{Greater than 8}
+		\mauvaise{Less than or equal to 5}
+		\mauvaise{No output}
+	\end{reponses}
+\end{question}
+}
+
+\element{examen}{
+\begin{question}{Q8} %VARIABLES
+	What is the output of the following code ?
+	\inputminted[frame=lines, linenos]{python}{scripts/s5.py}
+	\begin{reponses}
+		\bonne{<class 'set'>}
+		\mauvaise{<class 'list'>}
+		\mauvaise{<class 'dict'>}
+		\mauvaise{<class 'str'>}
+	\end{reponses}
+\end{question}
+}
+
+\element{examen}{
+\begin{question}{Q9} %SLICING
+	What is the output of the following code ?
+	\inputminted[frame=lines, linenos]{python}{scripts/s6.py}
+	\begin{reponses}
+		\bonne{m}
+		\mauvaise{a}
+		\mauvaise{e}
+		\mauvaise{b}
+	\end{reponses}
+\end{question}
+}
+
+\element{examen}{
+\begin{question}{Q10} %LISTS
+	What is the output of the following code ?
+	\inputminted[frame=lines, linenos]{python}{scripts/s7.py}
+	\begin{reponses}
+		\bonne{[1,2,3,4,[5,6,7,8]]}
+		\mauvaise{[1,2,3,4]}
+		\mauvaise{[1,2,3,4,5,6,7,8]}
+		\mauvaise{[[1,2,3,4][5,6,7,8]]}
+	\end{reponses}
+\end{question}
+}
+
+\element{examen}{
+\begin{question}{Q11} %LISTS
+	What is the output of the following code ?
+	\inputminted[frame=lines, linenos]{python}{scripts/s8.py}
+	\begin{reponses}
+		\bonne{[3,2,1,0,1,4]}
+		\mauvaise{[0,1,0,1,4]}
+		\mauvaise{[3,2,1,1,4,9]}
+		\mauvaise{[]}
+	\end{reponses}
+\end{question}
+}
+
+\element{examen}{
+\begin{question}{Q12} %LISTS
+	What is the output of the following code ?
+	\inputminted[frame=lines, linenos]{python}{scripts/s9.py}
+	\begin{reponses}
+		\bonne{5}
+		\mauvaise{105}
+		\mauvaise{106}
+		\mauvaise{104}
+	\end{reponses}
+\end{question}
+}
+
+\element{examen}{
+\begin{question}{Q13} %LISTS
+	What is the output of the following code ?
+	\inputminted[frame=lines, linenos]{python}{scripts/s10.py}
+	\begin{reponses}
+		\bonne{[0,2,3,4,5]}
+		\mauvaise{[1,2,3,4,5]}
+		\mauvaise{[0,1,2,3,4,5]}
+		\mauvaise{[1,2,3,4,0]}
+	\end{reponses}
+\end{question}
+}
+
+\element{examen}{
+\begin{question}{Q14} %LISTS
+	What is the output of the following code ?
+	\inputminted[frame=lines, linenos]{python}{scripts/s11.py}
+	\begin{reponses}
+		\bonne{6}
+		\mauvaise{5}
+		\mauvaise{12}
+		\mauvaise{11}
+	\end{reponses}
+\end{question}
+}
+
+\element{examen}{
+\begin{question}{Q15} %LISTS
+	What is the output of the following code ?
+	\inputminted[frame=lines, linenos]{python}{scripts/s12.py}
+	\begin{reponses}
+		\bonne{[9,18,27,36,45]}
+		\mauvaise{[-9,-18,-27,-36,-45]}
+		\mauvaise{[10,1,20,2,30,3,40,4,50,5]}
+		\mauvaise{['10-1','20-2','30-3','40-4','50-5']}
+	\end{reponses}
+\end{question}
+}
+
+\element{examen}{
+\begin{question}{Q16} %LISTS
+	What is the output of the following code ?
+	\inputminted[frame=lines, linenos]{python}{scripts/s13.py}
+	\begin{reponses}
+		\bonne{[0,2,4]}
+		\mauvaise{[0,1,2,3,4,5]}
+		\mauvaise{[0,2,4,6]}
+		\mauvaise{An error}
+	\end{reponses}
+\end{question}
+}
+
+\element{examen}{
+\begin{question}{Q17} %LISTS
+	What is the output of the following code ?
+	\inputminted[frame=lines, linenos]{python}{scripts/s14.py}
+	\begin{reponses}
+		\bonne{['P','J','G']}
+		\mauvaise{['PYTHON','JAVA','GOLANG']}
+		\mauvaise{['Python','Java','Golang']}
+		\mauvaise{['p','j','g']}
+	\end{reponses}
+\end{question}
+}
+
+\element{examen}{
+\begin{question}{Q18} %CONDITIONS
+	What is the output of the following code ?
+	\inputminted[frame=lines, linenos]{python}{scripts/s15.py}
+	\begin{reponses}
+		\bonne{2.33CodePython}
+		\mauvaise{2CodePython}
+		\mauvaise{2.33CodePythonA}
+		\mauvaise{2.33CodePythonNoneATrue}
+	\end{reponses}
+\end{question}
+}
+
+\element{examen}{
+\begin{question}{Q19} %LECTURE
+	Which of the following is true about lists in Python ?
+	\begin{reponses}
+		\bonne{Lists are mutable}
+		\mauvaise{Lists are ordered}
+		\mauvaise{Lists can contain elements of different types}
+		\lastchoices
+		\mauvaise{All of the above}
+	\end{reponses}
+\end{question}
+}
+
+\element{examen}{
+\begin{question}{Q20} %DICT
+	What is the output of the following code ?
+	\inputminted[frame=lines, linenos]{python}{scripts/s16.py}
+	\begin{reponses}
+		\bonne{\{'a': 15, 'b': 10\}}
+		\mauvaise{\{'a': 5, 'b': 10\}}
+		\mauvaise{\{'a': 15\}}
+		\mauvaise{An error}
+	\end{reponses}
+\end{question}
+}
+
+\element{examen}{
+\begin{question}{Q21} %DICT
+	What is the output of the following code ?
+	\inputminted[frame=lines, linenos]{python}{scripts/s17.py}
+	\begin{reponses}
+		\bonne{1}
+		\mauvaise{3}
+		\mauvaise{2}
+		\mauvaise{An error}
+	\end{reponses}
+\end{question}
+}
+
+\element{examen}{
+\begin{question}{Q22} %DICT
+	What is the output of the following code ?
+	\inputminted[frame=lines, linenos]{python}{scripts/s18.py}
+	\begin{reponses}
+		\bonne{3}
+		\mauvaise{2}
+		\mauvaise{1}
+		\mauvaise{0}
+	\end{reponses}
+\end{question}
+}
+
+\element{examen}{
+\begin{question}{Q23} %DICT
+	What is the output of the following code ?
+	\inputminted[frame=lines, linenos]{python}{scripts/s19.py}
+	\begin{reponses}
+		\bonne{2}
+		\mauvaise{1}
+		\mauvaise{3}
+		\mauvaise{4}
+	\end{reponses}
+\end{question}
+}
+
+\element{examen}{
+\begin{question}{Q24} %DICT
+	What is the output of the following code ?
+	\inputminted[frame=lines, linenos]{python}{scripts/s20.py}
+	\begin{reponses}
+		\bonne{\{'a': 1, 'b': [2, 3, 4]\}}
+		\mauvaise{\{'b': [2], 'a': 1\}}
+		\mauvaise{\{'b': [2], 'a': [3]\}}
+		\mauvaise{An error}
+	\end{reponses}
+\end{question}
+}
+
+\element{examen}{
+\begin{question}{Q25} %SETS
+	What is the output of the following code ?
+	\inputminted[frame=lines, linenos]{python}{scripts/s21.py}
+	\begin{reponses}
+		\bonne{\{1,2,3,4\}}
+		\mauvaise{\{1,2,3\}}
+		\mauvaise{\{1,2,3,4,4\}}
+		\mauvaise{An error}
+	\end{reponses}
+\end{question}
+}
+
+\element{examen}{
+\begin{question}{Q26} %SETS
+	What is the output of the following code ?
+	\inputminted[frame=lines, linenos]{python}{scripts/s22.py}
+	\begin{reponses}
+		\bonne{\{'c', 'd', 'r', 'a', 'b'\}}
+		\mauvaise{\{'a','b','r','a','c','a','d','a','b','r','a'\}}
+		\mauvaise{\{"abrcd"\}}
+		\mauvaise{An error}
+	\end{reponses}
+\end{question}
+}
+
+\element{examen}{
+\begin{question}{Q27} %FILES
+	Which function is used to open a file in Python ?
+	\begin{reponses}
+		\bonne{open()}
+		\mauvaise{read\_file()}
+		\mauvaise{file\_open()}
+		\mauvaise{open\_file()}
+	\end{reponses}
+\end{question}
+}
+
+\element{examen}{
+\begin{question}{Q28} %FILES
+	Which function is used to open a file in Python ?
+	\begin{reponses}
+		\bonne{open()}
+		\mauvaise{read\_file()}
+		\mauvaise{file\_open()}
+		\mauvaise{open\_file()}
+	\end{reponses}
+\end{question}
+}
+
+\element{examen}{
+\begin{question}{Q29} %LOOP
+	What is the basic syntax of a while loop in Python ?
+	\begin{reponses}
+		\bonne{while condition:}
+		\mauvaise{for condition:}
+		\mauvaise{while loop condition do:}
+		\mauvaise{loop while condition:}
+	\end{reponses}
+\end{question}
+}
+
+\element{examen}{
+\begin{question}{Q30} %LOOP
+	In a for loop, how can you access both the index and the value of each element in a list ?
+	\begin{reponses}
+		\bonne{Using the enumerate function}
+		\mauvaise{Using a while loop}
+		\mauvaise{Using the index method}
+		\mauvaise{Using the iter function}
+	\end{reponses}
+\end{question}
+}
+
+\element{examen}{
+\begin{question}{Q31} %LOOP
+	What is the purpose of the continue keyword in a loop ?
+	\begin{reponses}
+		\bonne{To skip the remaining code and move to the next iteration}
+		\mauvaise{To exit the loop}
+		\mauvaise{To restart the loop from the beginning}
+		\mauvaise{To print the current iteration and continue}
+	\end{reponses}
+\end{question}
+}
+
+\element{examen}{
+\begin{question}{Q32} %FUNC
+	What happens when a variable is defined inside a function and you attempt to access it from outside that function ?
+	\begin{reponses}
+		\bonne{An error}
+		\mauvaise{The variable is stored in the global namespace}
+		\mauvaise{The value returns as 'None'}
+		\mauvaise{The variable is accessed normally}
+	\end{reponses}
+\end{question}
+}
+
+\element{examen}{
+\begin{question}{Q33} %FUNC
+	What is the output of the following code ?
+	\inputminted[frame=lines, linenos]{python}{scripts/s23.py}
+	\begin{reponses}
+		\bonne{5}
+		\mauvaise{15}
+		\mauvaise{None}
+		\mauvaise{An error}
+	\end{reponses}
+\end{question}
+}
+
+\element{examen}{
+\begin{question}{Q34} %FUNC
+	What is the output of the following code ?
+	\inputminted[frame=lines, linenos]{python}{scripts/s24.py}
+	\begin{reponses}
+		\bonne{An error}
+		\mauvaise{1}
+		\mauvaise{2}
+		\mauvaise{5}
+	\end{reponses}
+\end{question}
+}
+
+\element{examen}{
+\begin{question}{Q35} %FUNC
+	What is the output of the following code ?
+	\inputminted[frame=lines, linenos]{python}{scripts/s25.py}
+	\begin{reponses}
+		\bonne{3 7}
+		\mauvaise{3 7 2 8 5}
+		\mauvaise{3 7 2}
+		\mauvaise{7 2 8}
+	\end{reponses}
+\end{question}
+}
+
+
+%%% Fabrication des copies
+\exemplaire{26}{
+
+	\AMCsetFoot{\thepage}
+	\AMCtext{draft}{}
+
+	\vfill
+
+	%%% Titre
+	\begin{center}
+		\noindent{\bf \Large Python Exam 2026}
+	\end{center}
+	
+	\vfill
+
+	%%% Nom, prénom et numéro étudiant
+	\begin{center}
+		{\setlength{\parindent}{0pt}\hspace*{\fill}\AMCcodeGridInt{etu}{8}\hspace*{\fill}
+		\begin{minipage}[b]{6.5cm}
+		$\longleftarrow{}$ Encode your student number in these boxes. Fill your first and last name in the box below. 
+		\vspace{1cm}
+
+		\hfill\champnom{\fbox{
+		\begin{minipage}{.99\linewidth}
+		First and last name :
+
+		\vspace*{.5cm}\dotfill
+		\vspace*{.5cm}\dotfill
+		\vspace*{1mm}
+		\end{minipage}
+		}}\hfill\vspace{5ex}\end{minipage}\hspace*{\fill}
+		}
+	\end{center}
+
+	\vfill
+
+	%%% Consignes
+	\begin{center}
+		\begin{tabular}{|p{14cm}|}
+		\hline
+		\\
+
+		Duration: \textbf{1 hour} \\ [2.5mm]
+
+		No authorized document. \\
+		The use of any digital device (watch, smartphone, calculator, ...) is forbiden. \\ [2.5mm]
+		
+		Please only check the boxes, \textbf{do not fill them}. \\
+		Please ensure you tick the boxes neatly; marking is done automatically. \\
+		\textbf{avoid crossing out boxes} and \textbf{do not redraw the boxes}. \\
+		If you make a mistake, blacken the incorrect box. \\ [2.5mm]
+
+		Questions with the symbol "\multiSymbole{}" can have zero, one or more correct answers. \\
+		Other questions only have one correct answer. \\
+
+		\\
+		\hline
+		\end{tabular}
+	\end{center}
+
+	\vfill
+
+	%%% Tutoriel cocher des cases
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|}
+		\hline
+		\textbf{GOOD}  & \textbf{BAD} & \textbf{REALLY BAD} & \textbf{I want to cancel my reply} \\ 
+		\hline
+		\includegraphics[width = 5mm]{figures/good1.pdf} \includegraphics[width = 5mm]{figures/good2.pdf} & \includegraphics[width = 5.5mm]{figures/bad1.pdf} \includegraphics[width = 5mm]{figures/bad2.pdf} \includegraphics[width = 5mm]{figures/bad3.pdf} \includegraphics[width = 5mm]{figures/bad4.pdf} & \includegraphics[width = 5.5mm]{figures/bad5.pdf} \includegraphics[width = 5.5mm]{figures/bad6.pdf} \includegraphics[width = 6mm]{figures/bad7.pdf} \includegraphics[width = 5mm]{figures/bad8.pdf} \includegraphics[width = 5mm]{figures/bad9.pdf} & \includegraphics[width = 5mm]{figures/correction1.pdf} \includegraphics[trim={0 1mm 0 1mm}, clip, width = 5mm]{figures/correction2.pdf} \\
+		\hline 
+		\end{tabular}
+	\end{center}
+	
+	\vfill
+
+	\newpage
+
+	\restituegroupe{examen}
+	\AMCcleardoublepage
+
+}
+
+\end{document}

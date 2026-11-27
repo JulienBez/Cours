@@ -1,0 +1,125 @@
+\documentclass[a4paper]{article}
+
+\usepackage[utf8x]{inputenc}
+\usepackage[T1]{fontenc}
+
+\usepackage[francais,bloc]{automultiplechoice}
+%,nowatermark
+\usepackage{tipa}
+%\usepackage{qtree}
+
+
+\begin{document}
+
+%%% Barême et randomisation des questions (pour chaque étudiant)
+\baremeDefautS{b=1,m=0}
+\setdefaultgroupmode{withoutreplacement}
+
+%%% Questions
+
+\element{examen}{
+\begin{question}{Q1}
+	This is a single-choice question.
+	\begin{reponses}
+		\bonne{Answer 1 (correct)}
+		\mauvaise{Answer 2 (incorrect)}
+		\lastchoices %force la question suivante à être à la fin
+		\mauvaise{Answer 4 (incorrect)}
+	\end{reponses}
+\end{question}
+}
+
+\element{examen}{
+\begin{questionmult}{Q2}    
+	This is a multi-choices question.
+	\begin{reponses}
+		\bonne{Answer 1 (correct)}
+		\mauvaise{Answer 2 (incorrect)}
+		\bonne{Answer 3 (correct)}
+	\end{reponses}
+\end{questionmult}
+}
+
+%%% Fabrication des copies
+\exemplaire{1}{
+
+	\AMCsetFoot{\thepage}
+	\AMCtext{draft}{}
+
+	\vfill
+
+	%%% Titre
+	\begin{center}
+		\noindent{\bf \Large Python Exam 2026}
+	\end{center}
+	
+	\vfill
+
+	%%% Nom, prénom et numéro étudiant
+	\begin{center}
+		{\setlength{\parindent}{0pt}\hspace*{\fill}\AMCcodeGridInt{etu}{8}\hspace*{\fill}
+		\begin{minipage}[b]{6.5cm}
+		$\longleftarrow{}$ Encode your student number in these boxes. Fill your first and last name in the box below. 
+		\vspace{1cm}
+
+		\hfill\champnom{\fbox{
+		\begin{minipage}{.99\linewidth}
+		First and last name :
+
+		\vspace*{.5cm}\dotfill
+		\vspace*{.5cm}\dotfill
+		\vspace*{1mm}
+		\end{minipage}
+		}}\hfill\vspace{5ex}\end{minipage}\hspace*{\fill}
+		}
+	\end{center}
+
+	\vfill
+
+	%%% Consignes
+	\begin{center}
+		\begin{tabular}{|p{14cm}|}
+		\hline
+		\\
+
+		Duration: \textbf{1 hour} \\ [2.5mm]
+
+		No authorized document. \\
+		The use of any digital device (watch, smartphone, calculator, ...) is forbiden. \\ [2.5mm]
+		
+		Please only check the boxes, \textbf{do not fill them}. \\
+		Please ensure you tick the boxes neatly; marking is done automatically. \\
+		\textbf{avoid crossing out boxes} and \textbf{do not redraw the boxes}. \\
+		If you make a mistake, blacken the incorrect box. \\ [2.5mm]
+
+		Questions with the symbol "\multiSymbole{}" can have zero, one or more correct answers. \\
+		Other questions only have one correct answer. \\
+
+		\\
+		\hline
+		\end{tabular}
+	\end{center}
+
+	\vfill
+
+	%%% Tutoriel cocher des cases
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|}
+		\hline
+		\textbf{GOOD}  & \textbf{BAD} & \textbf{REALLY BAD} & \textbf{I want to cancel my reply} \\ 
+		\hline
+		\includegraphics[width = 5mm]{figures/good1.pdf} \includegraphics[width = 5mm]{figures/good2.pdf} & \includegraphics[width = 5.5mm]{figures/bad1.pdf} \includegraphics[width = 5mm]{figures/bad2.pdf} \includegraphics[width = 5mm]{figures/bad3.pdf} \includegraphics[width = 5mm]{figures/bad4.pdf} & \includegraphics[width = 5.5mm]{figures/bad5.pdf} \includegraphics[width = 5.5mm]{figures/bad6.pdf} \includegraphics[width = 6mm]{figures/bad7.pdf} \includegraphics[width = 5mm]{figures/bad8.pdf} \includegraphics[width = 5mm]{figures/bad9.pdf} & \includegraphics[width = 5mm]{figures/correction1.pdf} \includegraphics[trim={0 1mm 0 1mm}, clip, width = 5mm]{figures/correction2.pdf} \\
+		\hline 
+		\end{tabular}
+	\end{center}
+	
+	\vfill
+
+	\newpage
+
+	\restituegroupe{examen}
+	\AMCcleardoublepage
+
+}
+
+\end{document}
