@@ -1,0 +1,15 @@
+\begin{table}
+    \centering
+    \begin{tabular}{l|c|c|c|c}
+        \hline
+        & Recall & Precision & F-score & Accuracy \\
+        \hline
+        \textsc{ASMR}$_{exact}$ & \textbf{89$\pm$06} & 73$\pm$14 & 79$\pm$09 & 89$\pm$10\\
+        \textsc{ASMR}$_{fuzzy}$ & 88$\pm$03 & 81$\pm$09 & \textbf{84$\pm$05} & \textbf{93$\pm$03}\\
+        \textsc{ASMR}$_{combined}$ & \textbf{89$\pm$02} & 80$\pm$06 & \textbf{84$\pm$03} & \textbf{93$\pm$02}\\
+        \hline
+        SVM~\citep{sweed_catchphrase_2021} & 78$\pm$12 & \textbf{84$\pm $13} & 81$\pm$NA & 85$\pm$08\\
+        \textsc{RoBERTa}~\citep{sweed_catchphrase_2021} & 74$\pm$18 & 70$\pm$15 & 72$\pm$NA & 81$\pm$94\\
+        \hline
+    \end{tabular}
+\end{table}

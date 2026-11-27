@@ -1,0 +1,55 @@
+\begin{table}
+\centering
+\small
+\adjustbox{max width=\linewidth}{
+    \begin{tabular}{l|llccclllllllc}
+
+    \hline
+
+    MWE & \multicolumn{13}{l}{some men just want to watch the world burn} \\  
+    Tweet & \multicolumn{13}{l}{some people really do just want to watch the world freeze} \\ 
+
+    \hline
+
+    \multicolumn{14}{l}{}  \\ 
+    \multicolumn{14}{c}{$\Downarrow$} \\
+    \multicolumn{14}{l}{} \\
+
+    \hline
+
+    \multirow{2}{*}{Alignment} & \multicolumn{1}{c}{some} & \multicolumn{1}{c}{\cellcolor{blue!25}\textbf{men}} & \cellcolor{blue!25}- & \cellcolor{blue!25}- & \cellcolor{blue!25}- & \multicolumn{1}{c}{just} & \multicolumn{1}{c}{want} & \multicolumn{1}{c}{to} & \multicolumn{1}{c}{watch} & \multicolumn{1}{c}{the} & \multicolumn{1}{c}{world} & \multicolumn{1}{c}{\cellcolor{blue!25}\textbf{burn}} & \cellcolor{blue!25}- \\
+
+    & \multicolumn{1}{c}{some} & \multicolumn{1}{c}{\cellcolor{blue!25}-} & \cellcolor{blue!25}\textbf{people} & \cellcolor{blue!25}\textbf{really} & \cellcolor{blue!25}\textbf{do} & \multicolumn{1}{c}{just} & \multicolumn{1}{c}{want} & \multicolumn{1}{c}{to} & \multicolumn{1}{c}{watch} & \multicolumn{1}{c}{the} & \multicolumn{1}{c}{world} & \multicolumn{1}{c}{\cellcolor{blue!25}-} & \cellcolor{blue!25}\textbf{freeze} \\
+
+    \hline
+
+    \multirow{2}{*}{Segmentation} & some & \multicolumn{4}{l}{\textbf{{[}men{]}}} & just & want & to & watch & the & world & \multicolumn{2}{l}{\textbf{{[}burn{]}}} \\
+
+    & some & \multicolumn{4}{l}{\textbf{{[}people,really,do{]}}} & just & want & to  & watch & the & world & \multicolumn{2}{l}{\textbf{{[}freeze{]}}} \\
+
+    \hline
+
+    Match$_{exact}$ & some & & & & & just & want & to & watch & the & world & \multicolumn{2}{l}{} \\
+
+    Match$_{fuzzy}$ & some & & \textbf{people} & \textbf{really} & \textbf{do} & just & want & to & watch & the & world & & \textbf{freeze} \\
+
+    Match$_{combined}$ & some & & \textbf{people} & & & just & want & to & watch & the & world & & \textbf{freeze} \\
+
+    \hline
+
+    \multicolumn{14}{l}{} \\
+    \multicolumn{14}{c}{$\Downarrow$} \\
+    \multicolumn{14}{l}{} \\
+
+    \hline
+
+    Cand.$_{exact}$ & \multicolumn{11}{l}{some just want to watch the world} &  & \multicolumn{1}{r}{0.86} \\  
+    Cand.$_{fuzzy}$ & \multicolumn{11}{l}{some \textbf{people really do} just want to watch the world \textbf{freeze}} &  & \multicolumn{1}{r}{0.70} \\ 
+    Cand.$_{combined}$ & \multicolumn{11}{l}{some \textbf{people} just want to watch the world \textbf{freeze}} &  & \multicolumn{1}{r}{0.80} \\
+
+    \hline
+
+
+    \end{tabular}
+}
+\end{table}
