@@ -3,3 +3,4 @@
 - CM3 = celui qui s'est le moins bien passé, faire jonction plus claire entre linguistique et techniques TAL ==> Exercice : si je vous donne un texte à traiter, vous avez envie de faire quoi avec (exo après avoir vu les niveaux linguistiques) => de le couper en mot et en phrases, d'avoir les formes canoniques, d'obtenir des indices sur sa structure, ...
 - CM5 => ajouter exercice sur quelle approche pour quelle tâche (en reprenant tâches du CM2)
   + expliquer qu'on peut utiliser en tandem des approches
+- CM6 => j'ai expliqué le truc de "l'exercice qui a du chien" au début du cours au final et ça a bcq aidé, changer ordre

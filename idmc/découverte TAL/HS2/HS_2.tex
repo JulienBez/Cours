@@ -1,0 +1,302 @@
+\documentclass[serif, aspectratio=169]{beamer}
+%\documentclass[serif]{beamer}  % for 4:3 ratio
+
+\usepackage[T1]{fontenc} 
+\usepackage[utf8]{inputenc}
+\usepackage{fourier} % see "http://faq.ktug.org/wiki/uploads/MathFonts.pdf" for other options
+\usepackage{hyperref}
+\usepackage{latexsym,amsmath,xcolor,multicol,booktabs,calligra}
+\usepackage{graphicx,pstricks,listings,stackengine}
+\usepackage{lipsum}
+\usepackage{../HKUSTstyle}
+
+%imports customs%
+\usepackage{caption}    % for subfigures
+\usepackage{subcaption} % for subfigures
+\usepackage{ragged2e}
+\usepackage{booktabs,makecell}
+\usepackage{colortbl}
+\usepackage{multirow}
+\usepackage{cite}
+\usepackage{tcolorbox}
+\usepackage[sort,authoryear]{natbib}
+
+\author{Julien Bezançon}
+
+\title{Découverte du Traitement Automatique des Langues}
+\subtitle{Hors-série 2~: Les données numériques}
+
+\institute{julien.bezancon@univ-lorraine.fr / \url{https://julienbez.github.io}}
+
+\date{}
+
+% defs
+\def\cmd#1{\texttt{\color{red}\footnotesize $\backslash$#1}}
+\def\env#1{\texttt{\color{blue}\footnotesize #1}}
+
+% set colors
+\definecolor{hkustyellow}{RGB}{167, 131, 55}
+\definecolor{hkustblue}{RGB}{0, 56, 116}
+\definecolor{hkustred}{RGB}{209, 51, 59}
+
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\bfseries\color{deepblue},
+    emphstyle=\ttfamily\color{deepred},    % Custom highlighting style
+    stringstyle=\color{deepgreen},
+    numbers=left,
+    numberstyle=\small\color{halfgray},
+    rulesepcolor=\color{red!20!green!20!blue!20},
+    frame=shadowbox,
+}
+
+\begin{document} %  --- --- --- --- --- --- --- --- --- --- --- --- 
+
+\begin{frame}[noframenumbering,plain]
+    \titlepage
+    \vspace*{-0.6cm}
+    \begin{figure}[htpb]
+        \begin{center}
+            \hspace{0.3cm}
+            \includegraphics[width=0.7\columnwidth]{../../../IMAGES/loria_idmc.png}
+        \end{center}
+    \end{figure}
+\end{frame}
+
+% \begin{frame}    
+%     \tableofcontents[sectionstyle=show,
+%     subsectionstyle=show/shaded/hide,
+%     subsubsectionstyle=show/shaded/hide]
+% \end{frame}
+
+\section{Avant de commencer...}
+
+\begin{exoframe}{}
+    \begin{center}
+        \Large
+        De quoi avons-nous discuté lors du derniers cours ? \\
+        Avez-vous des questions ?
+    \end{center}
+\end{exoframe}
+
+% \begin{frame}{Références de ce cours}
+%     \begin{itemize}
+%         \item Gaël Lejeune (gael.lejeune@sorbonne-universite.fr)
+%         \begin{itemize}
+%             \item cours d'ingénierie des langues
+%         \end{itemize}
+% \end{frame}
+
+\section{Les données numériques}
+
+\begin{frame}{À quoi servent les données ?}
+    \begin{block}{Intérêts généraux}
+        \begin{itemize}
+            \item Stockage
+            \item Analyse
+        \end{itemize}
+    \end{block}
+    \vfill
+    \begin{block}{Intérêts spécifiques au TAL}
+        \begin{itemize}
+            \item Développement des approches
+            \item Évaluation des approches
+        \end{itemize}
+    \end{block}
+    \vfill
+    \begin{center}
+        \Large
+        Dans ce cours~: nous restons centrés autour du TAL.
+    \end{center}
+\end{frame}
+
+% A quoi servent les données ?
+%- entrainement des approches
+%- test des approches
+%
+%- analyses de données
+%- stockage d'informations
+% PAS PROPRES AU TAL, ELLES SONT PARTOUT
+
+%entrainement et évaluation
+%- faire schéma comme Xavier (espace vectorial slide 140)
+
+\begin{frame}{Qu'attendre d'un jeu de données ?}
+    \begin{center}
+        \Large
+        Un jeu de données doit être \textbf{réutilisable}.
+    \end{center}
+    \vfill 
+    \begin{block}{Il faut...}
+        \begin{itemize}
+            \item Définir clairement son périmètre
+            \item Documenter son processus de création
+            \item S'assurer qu'il soit représentatif
+            \item Créer un sous-ensemble de test
+            \item Rendre disponible les données (si possible)
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{exoframe}
+    \begin{center}
+        \Large
+        Avec des chats...
+    \end{center}
+\end{exoframe}
+
+\begin{frame}{Périmètre}
+    \begin{block}{Objectifs du jeu de données}
+        \begin{itemize}
+            \item Que veut-on faire avec ce jeu de données ? %$\Rightarrow$ entraîner un classifieur d'images
+            \item Que contient-il ? %$\Rightarrow$ deux classes~: "chat" et "pas chat"
+        \end{itemize}
+    \end{block}
+    \vfill
+    \pause
+    \begin{figure}
+        \includegraphics[width=1\columnwidth]{../../../FIGURES/découverte_tal/classification_task_cats.png}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{Création}
+    \begin{block}{Collecte des données}
+        \begin{itemize}
+            \item Quelle est la source de nos données ?
+        \end{itemize}
+    \end{block}
+    \vfill
+    \pause
+    \begin{figure}
+        \includegraphics[width=0.8\columnwidth]{../../../FIGURES/découverte_tal/classification_task_cats_collecte.png}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{Création}
+    \begin{block}{Annotation des données}
+        \begin{itemize}
+            \item Comment a-t-on annoté nos données ?
+            \item Qui les a annoté ?
+        \end{itemize}
+    \end{block}
+    \vfill
+    \pause
+    \begin{figure}
+        \includegraphics[width=0.9\columnwidth]{../../../FIGURES/découverte_tal/classification_task_cats_annotation.png}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{Représentativité}
+    \begin{block}{Couverture du jeu de données}
+        \begin{itemize}
+            \item Les données sont-elles variées ?
+            \item Sont-elles adaptées à la tâche ?
+        \end{itemize}
+    \end{block}
+    \vfill
+    \pause
+    \begin{figure}
+        \includegraphics[width=0.7\columnwidth]{../../../FIGURES/découverte_tal/chat_baleine.png}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{Sous-ensembles}
+    \begin{figure}
+        \includegraphics[width=0.7\columnwidth]{../../../FIGURES/découverte_tal/train_test_split.png}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{Disponibilité}
+    \begin{block}{Partage des données}
+        \begin{itemize}
+            \item Peut-on légalement partager le jeu de données ?
+            \item Le format des données est-il standardisé ?
+        \end{itemize}
+    \end{block}
+    \vfill
+    \pause
+    \begin{block}{Dans notre cas}
+        \begin{itemize}
+            \item Données issues des réseaux sociaux $\Rightarrow$ partage compliqué
+            \item Format de données~: dossier contenant des images au format png $\Rightarrow$ OK
+        \end{itemize}
+    \end{block}
+    \vfill
+    \pause
+    \begin{center}
+        \Large
+        Conclusion~: partage limité \\ (annotations et ids/urls seulement...)
+    \end{center}
+\end{frame}
+
+\begin{frame}{La notion de FAIR data}
+    \begin{figure}
+        \includegraphics[width=1\columnwidth]{../../../FIGURES/découverte_tal/FAIR_data_principles.jpg}
+    \end{figure}
+\end{frame}
+
+%qu'attendre d'un jeu de données ?
+%-xavier tannier slide 142
+%- FAIR principles
+
+% 2 étapes principales
+%-collecte
+%-annotation
+%-seulement après, annotation
+
+%SECTION collecte de données
+
+%cas 1: les données sont sur un site internet
+% la collecte est prévue par le site => API => conditions d'utilisation, limite de récolte, ...
+% la collecte n'est pas prévue par le site => scrapping => pas de données personnelles, + s'assurer que le scrapping est toléré sur le site avant de s'y mettre + respecter droit d'auteur (sourcer les données)
+
+%slide exemple API
+
+%slide exemple scrapping
+
+%cas 2: les données sont physiques (livres, sur papier)
+% OCR => optical char recognition => on va scanner des documents et identifier automatiquement leur contenu
+% HTR => pareil, mais sur l'écriture manuscrite
+% retranscription => recopier les données au format numérique 
+% ENJEUX : NUMERISER LES DONNEES POUR LES TRAITER ENSUITE
+
+%slide exemple OCR
+
+%slide exemple HTR
+
+%slide exemple retranscription => Baybars ?
+
+%cas 3: collecte de données à l'aide d'une foule
+%collecte éclairée => on demande explicitement aux gens de faire des trucs pour collecter des données
+% collecte non éclairée => on ne demande pas la permission pour collecter des données OU on invisibilise le processus (mentions légales super longues) 
+
+%slide exemple éclairé (exemple mission hérisson) 
+
+%slide exemple non éclairé => captcha
+
+%SECTION annotation de données
+
+
+%slide final: 
+
+%formuler sous l'angle du TAL: comment obtenir des données ?
+% MAIS pas propre au TAL, donc hors série
+
+%scrapping de données
+
+%océrisation / HTR / retranscription
+
+%collecte non éclairée de données => captcha, algo de recommandation
+
+%API VS scrapping
+
+%gael: collecte données structurées vs semi-structurées
+%collecte API = structuré / scrapping = non structuré
+
+%datasets publics
+
+%collecte participative
+
+%annotation de données
+
+\end{document}
