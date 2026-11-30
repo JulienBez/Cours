@@ -244,7 +244,81 @@
 %-annotation
 %-seulement après, annotation
 
+\section{Collecte de données}
+
+\begin{frame}{Collecte de données}
+    \begin{block}{Plusieurs sources possibles}
+        \begin{itemize}
+            \item Données numériques pré-existantes
+            \item Données "physiques" pré-existantes
+            \item Création de nouvelles données
+        \end{itemize}
+    \end{block}
+    \vfill
+    \pause
+    \begin{figure}
+        \includegraphics[width=0.7\columnwidth]{../../../FIGURES/découverte_tal/classification_task_cats_collecte.png}
+    \end{figure}
+\end{frame}
+
 %SECTION collecte de données
+
+\begin{frame}{Collecte de données numériques}
+    \begin{block}{Premier cas~: la collecte est prévue par le site}
+        \begin{itemize}
+            \item API (Application Processing Interface)
+            \item Données structurées, métadonnées
+        \end{itemize}
+    \end{block}
+    \vfill
+    \begin{block}{Second cas~: la collecte n'est pas prévue par le site}
+        \begin{itemize}
+            \item Scrapping (manuel ou automatique)
+            \item Données semi-structurées
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Collecte \textit{via} API}
+    \begin{figure}
+        \includegraphics[width=1\columnwidth]{../../../FIGURES/découverte_tal/rest_api.png}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{Collecte \textit{via} API}
+    \begin{figure}
+        \includegraphics[width=0.9\columnwidth]{../../../FIGURES/découverte_tal/rest_api_example.png}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{Collecte \textit{via} scrapping}
+    \begin{figure}
+        \includegraphics[width=1\columnwidth]{../../../FIGURES/découverte_tal/scrapping.png}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{Collecte \textit{via} scrapping}
+    \only<1>{
+        \begin{figure}
+            \includegraphics[width=0.6\columnwidth]{../../../FIGURES/découverte_tal/scrapping_chien_1.png}
+        \end{figure}
+    }
+    \only<2>{
+        \begin{figure}
+            \includegraphics[width=0.6\columnwidth]{../../../FIGURES/découverte_tal/scrapping_chien_2.png}
+        \end{figure}
+    }
+    \only<3>{
+        \begin{figure}
+            \includegraphics[width=0.6\columnwidth]{../../../FIGURES/découverte_tal/scrapping_chien_3.png}
+        \end{figure}
+    }
+    \only<4>{
+        \begin{figure}
+            \includegraphics[width=0.6\columnwidth]{../../../FIGURES/découverte_tal/scrapping_chien_4.png}
+        \end{figure}
+    }
+\end{frame}
 
 %cas 1: les données sont sur un site internet
 % la collecte est prévue par le site => API => conditions d'utilisation, limite de récolte, ...
@@ -253,6 +327,62 @@
 %slide exemple API
 
 %slide exemple scrapping
+
+\begin{frame}{Collecte de données physiques}
+    \begin{minipage}{0.60\columnwidth}
+        \begin{block}{Premier cas~: la police d'écriture est régulière}
+            \begin{itemize}
+                \item Optical Character Recognition (OCR)
+                \item Utilisé sur les textes écrits avec une machine
+            \end{itemize}
+        \end{block}
+        \vfill
+        \begin{block}{Second cas~: la police d'écriture est irrégulière}
+            \begin{itemize}
+                \item Handwritten Text Recognition (HTR)
+                \item Utilisé sur des écrits manuscrits
+            \end{itemize}
+        \end{block}
+        \vfill
+        \begin{block}{Troisième cas~: la technologie ne suffit pas}
+            \begin{itemize}
+                \item Transcription manuelle au format numérique
+                \item Langues peu dôtées / textes ambigüs
+            \end{itemize}
+        \end{block}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.30\columnwidth}
+        \begin{figure}
+            \includegraphics[width=0.7\columnwidth]{../../../FIGURES/découverte_tal/paper_to_numeric.png}
+        \end{figure}
+    \end{minipage}
+\end{frame}
+
+\begin{frame}{Optical Character Recognition (OCR)}
+    \only<1>{
+        \begin{figure}
+            \includegraphics[width=1\columnwidth]{../../../FIGURES/découverte_tal/ocr_example_1.png}
+        \end{figure}
+    }
+    \only<2>{
+        \begin{figure}
+            \includegraphics[width=1\columnwidth]{../../../FIGURES/découverte_tal/ocr_example_2.png}
+        \end{figure}
+    }
+\end{frame}
+
+\begin{frame}{Handwritten Text Recognition (HTR)}
+    \begin{figure}
+        \includegraphics[width=0.9\columnwidth]{../../../FIGURES/découverte_tal/htr_example.jpg}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{Transcription}
+    \begin{figure}
+        \includegraphics[width=0.7\columnwidth]{../../../FIGURES/découverte_tal/transcription_example.png}
+    \end{figure}
+\end{frame}
 
 %cas 2: les données sont physiques (livres, sur papier)
 % OCR => optical char recognition => on va scanner des documents et identifier automatiquement leur contenu
@@ -266,6 +396,10 @@
 
 %slide exemple retranscription => Baybars ?
 
+\begin{frame}{Création de nouvelles données}
+    
+\end{frame}
+
 %cas 3: collecte de données à l'aide d'une foule
 %collecte éclairée => on demande explicitement aux gens de faire des trucs pour collecter des données
 % collecte non éclairée => on ne demande pas la permission pour collecter des données OU on invisibilise le processus (mentions légales super longues) 
@@ -274,7 +408,32 @@
 
 %slide exemple non éclairé => captcha
 
+\begin{exoframe}
+    \begin{center}
+        \Large
+        Prochaines slides~: deux pages \\
+        issues des registres de la Comédie Française. \\
+        \vspace{15pt}
+        Objectif~: retranscrire les informations !
+    \end{center}
+\end{exoframe}
+
+\begin{exoframe}
+        \only<1>{
+        \begin{figure}
+            \includegraphics[width=1\columnwidth]{../../../FIGURES/découverte_tal/exo_transcription_1.png}
+        \end{figure}
+    }
+    \only<2>{
+        \begin{figure}
+            \includegraphics[width=1\columnwidth]{../../../FIGURES/découverte_tal/exo_transcription_2.png}
+        \end{figure}
+    }
+\end{exoframe}
+
 %SECTION annotation de données
+
+\section{Annotation de données}
 
 
 %slide final: 
@@ -298,5 +457,14 @@
 %collecte participative
 
 %annotation de données
+
+\begin{exoframe}
+    \begin{center}
+        \Large
+        Reprenez vos retranscriptions. \\
+        \vspace{15pt}
+        Discutez avec votre voisin et notez vos désaccords.
+    \end{center}
+\end{exoframe}
 
 \end{document}
