@@ -24,4 +24,4 @@
 *.minted
 *.vrb
 
-scans/*
+*.pdf.png
