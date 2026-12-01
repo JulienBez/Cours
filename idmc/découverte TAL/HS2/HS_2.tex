@@ -160,7 +160,7 @@
 \end{frame}
 
 \begin{frame}{Création}
-    \begin{block}{Collecte des données}
+    \begin{block}{Acquisition des données}
         \begin{itemize}
             \item Quelle est la source de nos données ?
         \end{itemize}
@@ -235,6 +235,40 @@
     \end{figure}
 \end{frame}
 
+\begin{frame}{4 principes}
+    \begin{minipage}{0.45\columnwidth}
+        \begin{block}{Faciles à trouver}
+            \begin{itemize}
+                \item Pour humains et machines
+                \item Métadonnées fournies
+            \end{itemize}
+        \end{block}
+        \vfill
+        \begin{block}{Accessibles}
+            \begin{itemize}
+                \item Licences claires
+                \item Facilement récupérables
+            \end{itemize}
+        \end{block}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\columnwidth}
+        \begin{block}{Interopérables}
+            \begin{itemize}
+                \item Respecte les standards
+                \item Facilite les comparaisons
+            \end{itemize}
+        \end{block}
+        \vfill
+        \begin{block}{Réutilisables}
+            \begin{itemize}
+                \item Données claires
+                \item Directement utilisables
+            \end{itemize}
+        \end{block}
+    \end{minipage}
+\end{frame}
+
 %qu'attendre d'un jeu de données ?
 %-xavier tannier slide 142
 %- FAIR principles
@@ -244,14 +278,14 @@
 %-annotation
 %-seulement après, annotation
 
-\section{Collecte de données}
+\section{Acquisition de données}
 
-\begin{frame}{Collecte de données}
+\begin{frame}{Acquisition de données}
     \begin{block}{Plusieurs sources possibles}
         \begin{itemize}
-            \item Données numériques pré-existantes
-            \item Données "physiques" pré-existantes
-            \item Création de nouvelles données
+            \item Données numériques
+            \item Données "physiques"
+            \item Données synthétiques
         \end{itemize}
     \end{block}
     \vfill
@@ -347,7 +381,7 @@
         \begin{block}{Troisième cas~: la technologie ne suffit pas}
             \begin{itemize}
                 \item Transcription manuelle au format numérique
-                \item Langues peu dôtées / textes ambigüs
+                \item Langues peu dôtées / textes ambigus
             \end{itemize}
         \end{block}
     \end{minipage}
@@ -396,17 +430,73 @@
 
 %slide exemple retranscription => Baybars ?
 
-\begin{frame}{Création de nouvelles données}
-    
+\begin{frame}{Création de données synthétiques}
+    \begin{block}{Premier cas~: sciences participatives}
+        \begin{itemize}
+            \item \textit{Crowdsourcing}, myriadisation
+            \item Appel à l'expertise / au savoir-faire de la foule
+        \end{itemize}
+    \end{block}
+    \vfill
+    \begin{block}{Second cas~: génération automatique}
+        \begin{itemize}
+            \item Augmentation de données, \textit{prompting}
+            \item Toujours plus de données pour les modèles
+        \end{itemize}
+    \end{block}
 \end{frame}
 
-%cas 3: collecte de données à l'aide d'une foule
-%collecte éclairée => on demande explicitement aux gens de faire des trucs pour collecter des données
-% collecte non éclairée => on ne demande pas la permission pour collecter des données OU on invisibilise le processus (mentions légales super longues) 
+\begin{frame}{Sciences participatives}
+    \only<1>{
+        \begin{figure}
+            \includegraphics[width=1\columnwidth]{../../../FIGURES/découverte_tal/crowspairs_data_generation.png}
+        \end{figure}
+    }
+    \only<2>{
+        \begin{figure}
+            \includegraphics[width=0.5\columnwidth]{../../../FIGURES/découverte_tal/operation_herissons.jpeg}
+        \end{figure}
+    }
+\end{frame}
 
-%slide exemple éclairé (exemple mission hérisson) 
+\begin{frame}{Annotateur éclairé VS non-éclairé}
+    \begin{itemize}
+        \item Annotateur éclairé~: sait qu'il contribue
+        \item Annotateur non-éclairé~: ne sait pas qu'il contribue
+    \end{itemize}
+    \vfill
+    \begin{figure}
+        \includegraphics[width=0.7\columnwidth]{../../../FIGURES/découverte_tal/éclairé_vs_non_éclairé.png}
+    \end{figure}
+\end{frame}
 
-%slide exemple non éclairé => captcha
+\begin{frame}{Génération automatique}
+    \begin{figure}
+        \includegraphics[width=0.8\columnwidth]{../../../FIGURES/découverte_tal/automatic_data_generation.png}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{À propos des données générées par des LLMs}
+    \begin{figure}
+        \includegraphics[width=0.8\columnwidth]{../../../FIGURES/découverte_tal/generated_data_issues.png}
+        \vfill
+        \caption*{\hspace{1cm} Raza et. al, 2025 - Who is Responsible ? The Data, Models, Users or Regulations ? \\ \hspace{1cm} A Comprehensive Survey on Responsible Generative AI for a Sustainable Future}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{D'autres modes d'acquisition de données existent}
+    \only<1>{
+        \begin{figure}
+            \includegraphics[width=0.7\columnwidth]{../../../FIGURES/découverte_tal/bio_scientist.jpg}
+        \end{figure}
+    }
+    \only<2>{
+        \begin{figure}
+            \includegraphics[width=0.8\columnwidth]{../../../FIGURES/découverte_tal/gross_example.png}
+            \caption*{Extrait de Gross (1982) - Une classification des phrases << figées >> du français}
+        \end{figure}
+    }
+\end{frame}
 
 \begin{exoframe}
     \begin{center}
@@ -434,7 +524,10 @@
 %SECTION annotation de données
 
 \section{Annotation de données}
-
+%slide c'est quoi
+%slide processus karen
+%slide comparaison reference
+%slide pas reference donc accord inter annotateur
 
 %slide final: 
 
