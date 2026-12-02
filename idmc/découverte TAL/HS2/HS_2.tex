@@ -79,13 +79,14 @@
     \end{center}
 \end{exoframe}
 
-% \begin{frame}{Références de ce cours}
-%     \begin{itemize}
-%         \item Gaël Lejeune (gael.lejeune@sorbonne-universite.fr)
-%         \begin{itemize}
-%             \item cours d'ingénierie des langues
-%         \end{itemize}
-% \end{frame}
+\begin{frame}{Références de ce cours}
+    \begin{itemize}
+        \item Karën Fort (karen.fort@loria.fr)
+        \begin{itemize}
+            \item cours de \textit{Written Corpora}
+        \end{itemize}
+    \end{itemize}
+\end{frame}
 
 \section{Les données numériques}
 
@@ -129,11 +130,11 @@
     \vfill 
     \begin{block}{Il faut...}
         \begin{itemize}
-            \item Définir clairement son périmètre
-            \item Documenter son processus de création
-            \item S'assurer qu'il soit représentatif
-            \item Créer un sous-ensemble de test
-            \item Rendre disponible les données (si possible)
+            \item Définir clairement son \textbf{périmètre}
+            \item Documenter son \textbf{processus de création}
+            \item S'assurer qu'il soit \textbf{représentatif}
+            \item Créer un \textbf{sous-ensemble} de test
+            \item Rendre \textbf{disponibles} les données (si possible)
         \end{itemize}
     \end{block}
 \end{frame}
@@ -430,73 +431,90 @@
 
 %slide exemple retranscription => Baybars ?
 
+% \begin{frame}{Création de données synthétiques}
+%     % \begin{block}{Premier cas~: sciences participatives}
+%     %     \begin{itemize}
+%     %         \item \textit{Crowdsourcing}, myriadisation
+%     %         \item Appel à l'expertise / au savoir-faire de la foule
+%     %     \end{itemize}
+%     % \end{block}
+%     % \vfill
+%     \begin{block}{Second cas~: génération automatique}
+%         \begin{itemize}
+%             \item Augmentation de données, \textit{prompting}
+%             \item Toujours plus de données pour les modèles
+%         \end{itemize}
+%     \end{block}
+% \end{frame}
+
+% \begin{frame}{Sciences participatives}
+%     \only<1>{
+%         \begin{figure}
+%             \includegraphics[width=1\columnwidth]{../../../FIGURES/découverte_tal/crowspairs_data_generation.png}
+%         \end{figure}
+%     }
+%     \only<2>{
+%         \begin{figure}
+%             \includegraphics[width=0.5\columnwidth]{../../../FIGURES/découverte_tal/operation_herissons.jpeg}
+%         \end{figure}
+%     }
+% \end{frame}
+
 \begin{frame}{Création de données synthétiques}
-    \begin{block}{Premier cas~: sciences participatives}
+    \begin{block}{Première stratégie~: augmentation de données}
         \begin{itemize}
-            \item \textit{Crowdsourcing}, myriadisation
-            \item Appel à l'expertise / au savoir-faire de la foule
+            \item Se base sur des données existantes
+            \item Les modifie pour créer de nouvelles données
         \end{itemize}
     \end{block}
-    \vfill
-    \begin{block}{Second cas~: génération automatique}
+    \begin{block}{Seconde stratégie~: génération automatique}
         \begin{itemize}
-            \item Augmentation de données, \textit{prompting}
-            \item Toujours plus de données pour les modèles
+            \item Peut se baser sur des données existantes
+            \item Crée des données imitant des données réelles
         \end{itemize}
     \end{block}
 \end{frame}
 
-\begin{frame}{Sciences participatives}
-    \only<1>{
-        \begin{figure}
-            \includegraphics[width=1\columnwidth]{../../../FIGURES/découverte_tal/crowspairs_data_generation.png}
-        \end{figure}
-    }
-    \only<2>{
-        \begin{figure}
-            \includegraphics[width=0.5\columnwidth]{../../../FIGURES/découverte_tal/operation_herissons.jpeg}
-        \end{figure}
-    }
-\end{frame}
-
-\begin{frame}{Annotateur éclairé VS non-éclairé}
-    \begin{itemize}
-        \item Annotateur éclairé~: sait qu'il contribue
-        \item Annotateur non-éclairé~: ne sait pas qu'il contribue
-    \end{itemize}
-    \vfill
-    \begin{figure}
-        \includegraphics[width=0.7\columnwidth]{../../../FIGURES/découverte_tal/éclairé_vs_non_éclairé.png}
-    \end{figure}
-\end{frame}
-
-\begin{frame}{Génération automatique}
+\begin{frame}{Création de données synthétiques}
     \begin{figure}
         \includegraphics[width=0.8\columnwidth]{../../../FIGURES/découverte_tal/automatic_data_generation.png}
     \end{figure}
 \end{frame}
 
-\begin{frame}{À propos des données générées par des LLMs}
+\begin{frame}{Augmentation de données}
     \begin{figure}
-        \includegraphics[width=0.8\columnwidth]{../../../FIGURES/découverte_tal/generated_data_issues.png}
-        \vfill
-        \caption*{\hspace{1cm} Raza et. al, 2025 - Who is Responsible ? The Data, Models, Users or Regulations ? \\ \hspace{1cm} A Comprehensive Survey on Responsible Generative AI for a Sustainable Future}
+        \includegraphics[width=0.9\columnwidth]{../../../FIGURES/découverte_tal/data_augmentation.png}
     \end{figure}
 \end{frame}
 
-\begin{frame}{D'autres modes d'acquisition de données existent}
-    \only<1>{
-        \begin{figure}
-            \includegraphics[width=0.7\columnwidth]{../../../FIGURES/découverte_tal/bio_scientist.jpg}
-        \end{figure}
-    }
-    \only<2>{
-        \begin{figure}
-            \includegraphics[width=0.8\columnwidth]{../../../FIGURES/découverte_tal/gross_example.png}
-            \caption*{Extrait de Gross (1982) - Une classification des phrases << figées >> du français}
-        \end{figure}
-    }
-\end{frame}
+% \begin{frame}{À propos des données générées par des LLMs}
+%     \begin{figure}
+%         \includegraphics[width=0.8\columnwidth]{../../../FIGURES/découverte_tal/generated_data_issues.png}
+%         \vfill
+%         \caption*{\hspace{1cm} Raza et. al, 2025 - Who is Responsible ? The Data, Models, Users or Regulations ? \\ \hspace{1cm} A Comprehensive Survey on Responsible Generative AI for a Sustainable Future}
+%     \end{figure}
+% \end{frame}
+
+% \begin{frame}{D'autres modes d'acquisition de données existent}
+%     \only<1>{
+%         \begin{figure}
+%             \includegraphics[width=0.7\columnwidth]{../../../FIGURES/découverte_tal/bio_scientist.jpg}
+%         \end{figure}
+%     }
+%     \only<2>{
+%         \begin{figure}
+%             \includegraphics[width=0.8\columnwidth]{../../../FIGURES/découverte_tal/gross_example.png}
+%             \caption*{Extrait de Gross (1982) - Une classification des phrases << figées >> du français}
+%         \end{figure}
+%     }
+% \end{frame}
+
+
+%TODO SLIDE DROIT AUTEUR ET LICENCES
+
+%SECTION annotation de données
+
+\section{Annotation de données}
 
 \begin{exoframe}
     \begin{center}
@@ -521,43 +539,137 @@
     }
 \end{exoframe}
 
-%SECTION annotation de données
-
-\section{Annotation de données}
-%slide c'est quoi
-%slide processus karen
-%slide comparaison reference
-%slide pas reference donc accord inter annotateur
-
-%slide final: 
-
-%formuler sous l'angle du TAL: comment obtenir des données ?
-% MAIS pas propre au TAL, donc hors série
-
-%scrapping de données
-
-%océrisation / HTR / retranscription
-
-%collecte non éclairée de données => captcha, algo de recommandation
-
-%API VS scrapping
-
-%gael: collecte données structurées vs semi-structurées
-%collecte API = structuré / scrapping = non structuré
-
-%datasets publics
-
-%collecte participative
-
-%annotation de données
-
 \begin{exoframe}
     \begin{center}
         \Large
-        Reprenez vos retranscriptions. \\
-        \vspace{15pt}
         Discutez avec votre voisin et notez vos désaccords.
     \end{center}
 \end{exoframe}
+
+\begin{frame}{Un autre exemple}
+    \begin{block}{Identifiez toutes les entités nommées dans ce texte}
+        \justify
+         << Max, après plusieurs années à travailler au CNRS, a été invité à présenter ses travaux à la Sorbonne. Il donnera sa présentation dans l'amphithéâtre Richelieu, un lieu emblématique de Paris. >>
+    \end{block}
+        \vfill
+    \begin{center}
+        \Large \color{white}
+        Une fois le guide d'annotation établi, on annote les données. \\
+        \vspace{15pt}
+        Quelle est la prochaine étape ?
+    \end{center}
+\end{frame}
+
+\begin{frame}{Réunion d'adjudication}
+    \begin{minipage}{0.55\columnwidth}
+        \begin{block}{Annotateur A}
+            \begin{itemize}
+                \item Sorbonne = lieu
+                \item amphithéâtre Richelieu = lieu
+            \end{itemize}
+        \end{block}
+        \vfill
+        \begin{block}{Annotateur B}
+            \begin{itemize}
+                \item Sorbonne = organisation
+                \item Richelieu = personne
+            \end{itemize}
+        \end{block}
+        \vfill
+        \begin{block}{Annotateur C}
+            \begin{itemize}
+                \item Sorbonne = lieu
+                \item amphithéâtre Richelieu = lieu + personne
+            \end{itemize}
+        \end{block}
+    \end{minipage}
+    \hfill
+    \pause
+    \begin{minipage}{0.40\columnwidth}
+        \begin{figure}
+            \includegraphics[width=0.8\columnwidth]{../../../FIGURES/découverte_tal/adjudication.png}
+        \end{figure}
+    \end{minipage}
+\end{frame}
+
+\begin{frame}
+    \begin{block}{Identifiez toutes les entités nommées dans ce texte}
+        \justify
+         << \textcolor{red}{\underline{Max}}, après plusieurs années à travailler au \textcolor{green}{\underline{CNRS}}, a été invité à présenter ses travaux à la \textcolor{blue}{\underline{Sorbonne}}. Il donnera sa présentation dans \textcolor{green}{\underline{l'amphithéâtre \textcolor{red}{\underline{Richelieu}}}}, un lieu emblématique de \textcolor{green}{\underline{Paris.}} >>
+    \end{block}
+    \vfill
+    \begin{center}
+        \Large
+        Une fois le guide d'annotation établi, on annote les données. \\
+        \vspace{15pt}
+        Quelle est la prochaine étape ?
+    \end{center}
+\end{frame}
+
+\begin{frame}{Évaluer la qualité de l'annotation}
+    \only<1>{
+        \begin{figure}
+            \includegraphics[width=0.8\columnwidth]{../../../FIGURES/découverte_tal/matrice_annotateurs_1.png}
+        \end{figure}
+    }
+    \only<2>{
+        \begin{figure}
+            \includegraphics[width=0.8\columnwidth]{../../../FIGURES/découverte_tal/matrice_annotateurs_2.png}
+        \end{figure}
+    }
+\end{frame}
+
+\begin{frame}{Passer à une mesure}
+    \begin{center}
+        \Large 
+        Quelle(s) mesure(s) peut-on utiliser ? \\
+        Pas de référence $\Rightarrow$ pas de rappel, précision et F-score 
+    \end{center}
+    \vfill
+    \pause
+    \begin{block}{Accord inter-annotateur}
+        \begin{itemize}
+            \item Mesure le taux d'accords entre les annotateurs
+            \item Plus il est élevé, plus les annotateurs sont en accord
+            \item Indice de qualité de l'annotation
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+% \begin{frame}{Annotateur éclairé VS non-éclairé}
+%     \begin{itemize}
+%         \item Annotateur éclairé~: sait qu'il contribue
+%         \item Annotateur non-éclairé~: ne sait pas qu'il contribue
+%     \end{itemize}
+%     \vfill
+%     \begin{figure}
+%         \includegraphics[width=0.7\columnwidth]{../../../FIGURES/découverte_tal/éclairé_vs_non_éclairé.png}
+%     \end{figure}
+% \end{frame}
+
+\begin{exoframe}{Exercice}
+    \begin{center}
+        \Large
+        Mettez-vous par groupe de 2 ou 3 étudiants. \\
+        \vspace{15pt}
+        Choisissez un jeu de données que vous souhaitez créer. \\
+        Décrivez comment vous feriez.
+    \end{center}   
+\end{exoframe}
+
+\begin{frame}{Pour résumer...}
+    \begin{block}{Les données...}
+        \begin{itemize}
+            \item Sont de diverses natures
+            \item Doivent être colletées et annotées
+            \item Leur qualité doit être évaluée
+        \end{itemize}
+    \end{block}
+    \vfill
+    \begin{center}
+        \Large
+        Prochain TD~: accords inter-annotateurs !
+    \end{center}
+\end{frame}
 
 \end{document}
