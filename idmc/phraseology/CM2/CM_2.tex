@@ -444,7 +444,7 @@
         \begin{itemize}
             \item Defixed MWEs tend to look like their original MWE
             \item We can use this pre-supposed similarity
-            \item We need the right kind of data $\Rightarrow$ data with defixes MWEs
+            \item We need the right kind of data $\Rightarrow$ data with defixed MWEs
         \end{itemize}
     \end{block}   
     \vfill
@@ -596,7 +596,7 @@
         \begin{itemize}
             \item Defixed MWEs tend to look like their original MWE
             \item We can use this pre-supposed similarity
-            \item We need the right kind of data $\Rightarrow$ data with defixes MWEs
+            \item We need the right kind of data $\Rightarrow$ data with defixed MWEs
         \end{itemize}
     \end{block}   
     \vfill
@@ -630,7 +630,7 @@
             \pause
             \item \textit{Align}, \textit{Segment}, \textit{Match}, \textit{Rank}
             \pause
-            \item Based sequence alignment
+            \item Based on sequence alignment
             \pause
             \item Takes a MWE-Tweet pair as input
             \pause
@@ -645,6 +645,20 @@
             \item \textsc{ASMR$_{combined}$} -- capture MWEs defixed through substitution
         \end{itemize}
     \end{block}
+\end{frame}
+
+\begin{frame}{Alignments}
+    \begin{block}{Needleman-Wunsch Algorithm}
+        \begin{itemize}
+            \item Goal: to compare two sequences
+            \item match (+1), mismatch (-1), insertion and deletion (-1)
+        \end{itemize}
+    \end{block}
+    \vfill
+    \begin{figure}
+        \includegraphics[width=0.7\columnwidth]{../../../FIGURES/phraseology/needleman_wunsch_algo.png}
+        \caption*{\url{https://evoluscope.fr/edualign/}}
+    \end{figure}
 \end{frame}
 
 \begin{frame}{Defixed MWEs Identification with Rule-based NLP}
