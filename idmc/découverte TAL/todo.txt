@@ -5,3 +5,4 @@
   + expliquer qu'on peut utiliser en tandem des approches
 - CM6 => j'ai expliqué le truc de "l'exercice qui a du chien" au début du cours au final et ça a bcq aidé, changer ordre
 - HS2 => ajouter annotateur éclairé vs non éclairé en exo => montrer captcha feux rouge et texte chelou et demander ce qu'ils en penses (c'est quoi, ça sert à quoi, ...)
+- tous les cours, mais surtout le 5 (representation des données) : "graphe" à remplacer par "espace vectoriel"

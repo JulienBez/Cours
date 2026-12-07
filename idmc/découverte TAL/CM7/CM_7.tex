@@ -1,0 +1,532 @@
+\documentclass[serif, aspectratio=169]{beamer}
+%\documentclass[serif]{beamer}  % for 4:3 ratio
+
+\usepackage[T1]{fontenc} 
+\usepackage[utf8]{inputenc}
+\usepackage{fourier} % see "http://faq.ktug.org/wiki/uploads/MathFonts.pdf" for other options
+\usepackage{hyperref}
+\usepackage{latexsym,amsmath,xcolor,multicol,booktabs,calligra}
+\usepackage{graphicx,pstricks,listings,stackengine}
+\usepackage{lipsum}
+\usepackage{../HKUSTstyle}
+
+%imports customs%
+\usepackage{caption}    % for subfigures
+\usepackage{subcaption} % for subfigures
+\usepackage{ragged2e}
+\usepackage{booktabs,makecell}
+\usepackage{colortbl}
+\usepackage{multirow}
+\usepackage{cite}
+\usepackage{tcolorbox}
+\usepackage[sort,authoryear]{natbib}
+
+\author{Julien Bezançon}
+
+\title{Découverte du Traitement Automatique des Langues}
+\subtitle{CM 7~: TAL - comment on en est arrivé là ?}
+
+\institute{julien.bezancon@univ-lorraine.fr / \url{https://julienbez.github.io}}
+
+\date{}
+
+% defs
+\def\cmd#1{\texttt{\color{red}\footnotesize $\backslash$#1}}
+\def\env#1{\texttt{\color{blue}\footnotesize #1}}
+
+% set colors
+\definecolor{hkustyellow}{RGB}{167, 131, 55}
+\definecolor{hkustblue}{RGB}{0, 56, 116}
+\definecolor{hkustred}{RGB}{209, 51, 59}
+
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\bfseries\color{deepblue},
+    emphstyle=\ttfamily\color{deepred},    % Custom highlighting style
+    stringstyle=\color{deepgreen},
+    numbers=left,
+    numberstyle=\small\color{halfgray},
+    rulesepcolor=\color{red!20!green!20!blue!20},
+    frame=shadowbox,
+}
+
+\begin{document} %  --- --- --- --- --- --- --- --- --- --- --- --- 
+
+\begin{frame}[noframenumbering,plain]
+    \titlepage
+    \vspace*{-0.6cm}
+    \begin{figure}[htpb]
+        \begin{center}
+            \hspace{0.3cm}
+            \includegraphics[width=0.7\columnwidth]{../../../IMAGES/loria_idmc.png}
+        \end{center}
+    \end{figure}
+\end{frame}
+
+% \begin{frame}    
+%     \tableofcontents[sectionstyle=show,
+%     subsectionstyle=show/shaded/hide,
+%     subsubsectionstyle=show/shaded/hide]
+% \end{frame}
+
+\section{Avant de commencer...}
+
+\begin{exoframe}{}
+    \begin{center}
+        \Large
+        De quoi avons-nous discuté lors du derniers cours ? \\
+        Avez-vous des questions ?
+    \end{center}
+\end{exoframe}
+
+\begin{frame}{Doggy bag du dernier cours}
+    \begin{minipage}{0.45\columnwidth}
+        \begin{block}{Évaluation}
+            \begin{itemize}
+                \item Matrices de confusion
+                \item Métriques et limites
+            \end{itemize}
+        \end{block}
+        \vfill
+        \begin{block}{Métriques}
+            \begin{itemize}
+                \item Rappel, précision
+                \item Exactitude
+                \item F-score
+            \end{itemize}
+        \end{block}
+        \vfill
+        \begin{block}{Aller plus loin}
+            \begin{itemize}
+                \item Impact environnemental
+                \item Impact social
+            \end{itemize}
+        \end{block}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\columnwidth}
+        \begin{figure}
+            \includegraphics[width=0.9\columnwidth]{../../../FIGURES/divers/doggybag.jpg}
+        \end{figure}
+    \end{minipage}
+\end{frame}
+
+%TODO: PENSER CE COURS COMME UNE INTRO GENERALE AU TAL
+
+\section{De la linguistique à l'informatique}
+
+\begin{frame}{La linguistique}
+    \begin{block}{Notions clefs}
+        \begin{itemize}
+            \item Discipline scientifique étudiant le langage
+            \item Descriptive (opposé à prescriptive)
+            \item Plusieurs niveaux d'analyses
+        \end{itemize}
+    \end{block}
+    \vfill
+    \begin{block}{Difficultés}
+        \begin{itemize}
+            \item Langage = redondant, ambigu, implicite
+            \item Phénomènes linguistiques (néologie, coréférence, etc)
+            \item Machine $\ne$ Humain
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Le langage selon une machine}
+    \begin{block}{Ce que "voit" une machine}
+        \begin{table}
+            \renewcommand{\arraystretch}{1.5}  
+            \raggedright
+            \begin{tabular}{|l|l|}
+                \hline
+                Séquence (caractères) & Êl síla erin lû e-govaned vîn \\
+                \hline
+            \end{tabular}
+        \end{table}   
+    \end{block}
+    \begin{block}{Ce qu'elle ne voit et/ou ne comprend pas}
+        \begin{table}
+            \renewcommand{\arraystretch}{1.5}  
+            \raggedright
+            \begin{tabular}{|l|l|}
+                \hline
+                Syntaxe (structure) & \fcolorbox{black}{red!20}{\fcolorbox{black}{red!20}{Êl} \fcolorbox{black}{red!20}{síla} \fcolorbox{black}{red!20}{erin}} \fcolorbox{black}{blue!20}{\fcolorbox{black}{blue!20}{lû} \fcolorbox{black}{blue!20}{e-govaned} \fcolorbox{black}{blue!20}{vîn}} \\
+                \hline
+                Signifié (sens) & Une étoile brille sur l'heure de notre rencontre \\
+                \hline
+                Prosodie (oralité) & \textit{$\varepsilon$:l si.la $\varepsilon$.rin lu: $\varepsilon$ go.va.n$\varepsilon$d vi:n} \\
+                \hline
+                Contexte & \textit{Vous êtes un hobbit saluant gracieusement un elfe} \\
+                \hline
+            \end{tabular}
+        \end{table}
+    \end{block}
+\end{frame}
+
+\begin{frame}
+    \begin{center}
+        \Large
+        Une machine ne comprend pas le langage. \\
+        Une machine ne dispose pas de connaissances de notre monde.
+        
+        \pause
+        \vspace{15pt}
+        On peut donner des données et des règles à une machine pour reproduire  des processus cognitifs et linguistiques.
+    \end{center}
+\end{frame}
+
+\begin{frame}{Première étape~: définir un objectif}
+    \begin{block}{Applications}
+        \begin{itemize}
+            \item Définie par des individus
+            \item Cherche à répondre à un "besoin"
+            \item Combine généralement plusieurs tâches
+        \end{itemize}
+    \end{block}
+    \vfill
+    \begin{block}{Tâches}
+        \begin{itemize}
+            \item Définie par les scientifiques
+            \item Cherche à répondre à une problématique précise
+            \item Restreinte au cadre de la recherche (?)
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Un exemple d'objectif}
+    \begin{figure}
+        \includegraphics[width=0.8\columnwidth]{../../../FIGURES/découverte_tal/mail_spam_filter.jpg}
+        \caption*{Source~: un article d'Andrew Zola\footnote{\url{https://www.techtarget.com/cybersecurity/definition/spam-filter}}}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{Seconde étape~: acquérir des données}
+    \begin{block}{Collecte}
+        \begin{itemize}
+            \item Données numériques
+            \item Données "physiques"
+            \item Données synthétiques
+        \end{itemize}
+    \end{block}
+    \vfill
+    \begin{block}{Annotation}
+        \begin{itemize}
+            \item Annoter quoi, annoter comment ?
+            \item Évaluation de l'annotation
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Un exemple d'acquisition de données}
+    \begin{figure}
+        \includegraphics[width=1\columnwidth]{../../../FIGURES/découverte_tal/mail_data_collecte.png}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{Troisième étape~: premiers traitements}
+    \begin{block}{Techniques du TAL}
+        \begin{itemize}
+            \item Segmentation, tokenisation
+            \item Lemmatisation, racinisation
+            \item Étiquetage morphosyntaxique
+        \end{itemize}
+    \end{block}
+    \vfill
+    \begin{block}{Difficultés}
+        \begin{itemize}
+            \item Notion de mot
+            \item Ambiguïtés structurelles
+            \item Sémantique et pragmatique
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Un exemple de traitement}
+    \begin{table}
+        \renewcommand{\arraystretch}{1.5}
+        \begin{tabular}{|p{12cm}|}
+            \hline
+            Bonjour monsieur, je vous contacte car je serai absente. En effet, mon chien a mangé ma voiture... \\
+            \hline
+            \multicolumn{1}{c}{$\Downarrow$} \\
+            \hline
+            Bonjour monsieur, je vous contacte car je serai absente. \\
+            \hline
+            En effet, mon chien a mangé ma voiture... \\
+            \hline
+            \multicolumn{1}{c}{$\Downarrow$} \\
+            \hline
+            \wordbox{Bonjour} \wordbox{monsieur}\wordbox{,} \wordbox{je} \wordbox{vous} \wordbox{contacte} \wordbox{car} \wordbox{je} \wordbox{serai} \wordbox{absente}\wordbox{.} \\
+            \hline
+            \wordbox{En} \wordbox{effet}\wordbox{,} \wordbox{mon} \wordbox{chien} \wordbox{a} \wordbox{mangé} \wordbox{ma} \wordbox{voiture}\wordbox{...} \\
+            \hline
+        \end{tabular}
+    \end{table}
+\end{frame}
+
+\begin{frame}{Représenter autrement les données}
+        \begin{figure}
+        \includegraphics[width=0.8\columnwidth]{../../../FIGURES/découverte_tal/vectorization.png}
+    \end{figure}
+    \vfill
+    \pause
+    \begin{center}
+        \Large
+        Chaque donnée a son vecteur, qui peut être placé sur un \\
+        espace vectoriel de dimension $N$ ($N$ = taille des vecteurs).
+    \end{center}
+\end{frame}
+
+\begin{frame}{Plusieurs méthodes de vectorisation}
+    \begin{figure}
+        \includegraphics[width=0.7\columnwidth]{../../../FIGURES/découverte_tal/vectorization_processes.png}
+        \caption*{Source~: Hesam Sheikh Hassani\footnote{\url{https://huggingface.co/hesamation}}}
+    \end{figure}
+\end{frame}
+
+%langue = modèle 
+%linguistique = essayer de comprendre ce modèle en en créant un proche
+%TAL = appliquer ce modèle linguistique pour faire des trucs => CM2 et CM3
+%mais langue = compliquée => CM1
+
+\section{Une évolution rapide des méthodes}
+
+\begin{frame}{Chronologie du TAL}
+    \begin{figure}
+        \includegraphics[width=1\columnwidth]{../../../FIGURES/découverte_tal/tal_chronologie.png}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{Approches à base de règles}
+    \begin{block}{Propriétés}
+        \begin{itemize}
+            \item Fonctionne avec des règles
+            \item Règle $\Rightarrow$ basée sur connaissances préalable
+            \item Règle $\Rightarrow$ suit un schéma logique ("\textit{if... then}", "\textit{if... else}")
+        \end{itemize}
+    \end{block}
+    \vfill
+    \begin{block}{Types de règles}
+        \begin{itemize}
+            \item Recherche exacte ("\textit{if token == chat}")
+            \item Morphosyntaxe ("\textit{if token == Verb}")
+            \item Regex ("\textit{if token == \bs w*ent}")
+            \item etc
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Exemple d'approche à base de règles}
+    \begin{block}{Un mail est un spam si...}
+        \begin{itemize}
+            \item il contient le mot "urgent"
+            \item un riche héritier a besoin d'argent
+            \item le domaine mail de l'envoyeur est inconnu
+            \item il est envoyé 50 fois en 2 heures
+            \item etc
+        \end{itemize}
+    \end{block}
+    \vfill
+    \begin{center}
+        \Large
+        On liste les conditions pour classifier un mail comme spam. \\
+        On explicite ensuite ces conditions à la machine.
+    \end{center}
+\end{frame}
+
+\begin{frame}{Approches statistiques}
+    \begin{block}{Idée de départ}
+        \begin{itemize}
+            \item Langue = beaucoup de règles implicites
+            \item Au lieu de formuler ces règles, on peut identifier des paternes
+            \item Paterne~: quelque chose de régulier et de fréquent
+        \end{itemize}
+    \end{block}
+    \vfill
+    \begin{block}{Exemple de paterne}
+        \begin{itemize}
+            \item Entités nommées
+            \item Structures morphosyntaxiques
+            \item Mails correspondant à des spams
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Exemple d'approche statistique}
+    \begin{figure}
+        \includegraphics[width=1\columnwidth]{../../../FIGURES/découverte_tal/statistical_classif_graph.png}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{Approches neuronales}
+        \begin{block}{Les approches neuronales sont des approches statistiques}
+        \begin{itemize}
+            \item On ne cherche pas à expliciter des règles
+            \item On cherche plutôt à identifier des paternes
+            \item Le modèle va s'entraîner par itération
+        \end{itemize}
+    \end{block}
+    \vfill
+    \begin{block}{À chaque itération, le modèle...}
+        \begin{itemize}
+            \item Fait une prédiction (prochain mot, label, etc)
+            \item Regarde si sa prédiction est correcte (mesure de performance)
+            \item Modifie les représentations (vecteurs) pour ajuster le tir
+            \item Recommence l'opération des milliers / millions de fois
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Exemple d'approche neuronale}
+    \begin{figure}
+        \includegraphics[width=1\columnwidth]{../../../FIGURES/découverte_tal/neural_classsif_graph.png}
+    \end{figure}
+\end{frame}
+
+%reprendre chronologie
+%règles = interprétation du modèle à l'aide de conditions => règles => CM5
+%stats = on se dit qu'on a des paternes récurrents => représentation numérique + stats pour les identifier et travailler avec => CM4 et CM5
+%jusqu'à l'abstraction totale => CM5 neurones (c'est plus interprétable)
+
+\section{Vers une évaluation plus large}
+
+\begin{frame}{L'évaluation}
+    \begin{block}{Pourquoi ?}
+        \begin{itemize}
+            \item Savoir à quel point l'approche est efficace
+            \item Identifier les faiblesses de l'approche
+            \item La comparer à d'autres approches
+        \end{itemize}
+    \end{block}
+    \vfill
+    \begin{block}{Comment ?}
+        \begin{itemize}
+            \item Analyser les sorties obtenues
+            \item Calculer des métriques
+            \item Comparer les résultats à une référence
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Protocole standard d'évaluation}
+    \begin{figure}
+        \includegraphics[width=0.6\columnwidth]{../../../FIGURES/découverte_tal/train_test_split.png}
+    \end{figure}
+    \vfill
+    \begin{center}
+        \Large
+        L'évaluation porte sur la performance des modèles.
+    \end{center}
+\end{frame}
+
+\begin{frame}{Mesures standards d'évaluation}
+    \begin{minipage}{0.45\columnwidth}
+        \begin{block}{Traduction automatique}
+            \begin{itemize}
+                \item BLEU 
+                \item ROUGE 
+                \item METEOR
+            \end{itemize}
+        \end{block}
+        \vfill
+        \begin{block}{Recherche d'information}
+            \begin{itemize}
+                \item MMR
+                \item MAP
+                \item NDCG
+            \end{itemize}
+        \end{block}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\columnwidth}
+        \begin{block}{Classification et extraction}
+            \begin{itemize}
+                \item Précision
+                \item Rappel
+                \item F-score
+            \end{itemize}
+        \end{block}
+        \vfill
+        \begin{block}{Traitement de la parole}
+            \begin{itemize}
+                \item WER
+                \item CER
+                \item EM
+            \end{itemize}
+        \end{block}
+    \end{minipage}
+    \vfill
+    \pause
+    \begin{center}
+        \Large
+        Et bien d'autres, souvent propres aux tâches !
+    \end{center}
+\end{frame}
+
+\begin{frame}{Matrices de confusions}
+    \only<1>{
+        \begin{figure}
+            \includegraphics[width=0.7\columnwidth]{../../../FIGURES/découverte_tal/matrices_confusion/matrice_1.png}
+        \end{figure}
+    }
+    \only<2>{
+        \begin{figure}
+            \includegraphics[width=0.7\columnwidth]{../../../FIGURES/découverte_tal/matrices_confusion/matrice_to_metric_1.png}
+        \end{figure}
+    }
+    \only<3>{
+        \begin{figure}
+            \includegraphics[width=0.7\columnwidth]{../../../FIGURES/découverte_tal/matrices_confusion/matrice_to_metric_2.png}
+        \end{figure}
+    }
+    \only<4>{
+        \begin{figure}
+            \includegraphics[width=0.7\columnwidth]{../../../FIGURES/découverte_tal/matrices_confusion/matrice_to_metric_3.png}
+        \end{figure}
+    }
+    \only<5>{
+        \begin{figure}
+            \includegraphics[width=0.7\columnwidth]{../../../FIGURES/découverte_tal/matrices_confusion/matrice_to_metric_4.png}
+        \end{figure}
+    }
+    \only<6>{
+        \begin{center}
+            \Large
+            Les types de résultats sont calculés pour chaque classe. \\
+            De fait, les métriques sont aussi calculées pour chaque classe.
+        \end{center}
+    }
+\end{frame}
+
+\begin{frame}{Au-delà des performances}
+    \begin{block}{Impact environnemental des approches}
+        \begin{itemize}
+            \item Empreinte carbone (CO2) ?
+            \item Consommation d'eau ?
+            \item Consommation d'électricité ?
+            \item Matériaux rares ?
+        \end{itemize}
+    \end{block}
+    \vfill
+    \begin{block}{Impact social des approches}
+        \begin{itemize}
+            \item Sous-représentation de minorités ?
+            \item Sur-représentation de la majorité ?
+            \item Comment quantifier les biais ?
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+%rappel : on évalue sur des données, qu'on doit récupérer et traiter avant => HS2
+%la performance est le principal critère => CM6
+%d'autrs critères => CM6
+
+%la question se pose : le TAL est-il mort ?
+%la réponse est que non, il évolue
+%les prochains challenges de la communauté = mieux comprendre les modèles et leurs impacts sur notre monde
+%il y a toujours un aspect technique, mais on ne doit pas le dissocier des conséquences que les approches en TAL peuvent avoir 
+%exemple de l'IAG => partout et au centre de très nombreux débats de société (économiques, sociaux, remise en cause du système, chomage, ...)
+
+\end{document}
+
