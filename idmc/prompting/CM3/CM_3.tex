@@ -1,0 +1,837 @@
+\documentclass[serif, aspectratio=169]{beamer}
+%\documentclass[serif]{beamer}  % for 4:3 ratio
+
+\usepackage[T1]{fontenc} 
+\usepackage[utf8]{inputenc}
+\usepackage{fourier} % see "http://faq.ktug.org/wiki/uploads/MathFonts.pdf" for other options
+\usepackage{hyperref}
+\usepackage{latexsym,amsmath,xcolor,multicol,booktabs,calligra}
+\usepackage{graphicx,pstricks,listings,stackengine}
+\usepackage{lipsum}
+\usepackage{../HKUSTstyle}
+
+%imports customs%
+\usepackage{caption}    % for subfigures
+\usepackage{subcaption} % for subfigures
+\usepackage{ragged2e}
+\usepackage{booktabs,makecell}
+\usepackage{colortbl}
+\usepackage{multirow}
+\usepackage{cite}
+\usepackage{tcolorbox}
+\usepackage[sort,authoryear]{natbib}
+
+\author{Julien Bezançon}
+
+\title{Prompt Engineering}
+\subtitle{CM3: LLM as Judge}
+
+\institute{julien.bezancon@univ-lorraine.fr / \url{https://julienbez.github.io}}
+
+\date{}
+
+% defs
+\def\cmd#1{\texttt{\color{red}\footnotesize $\backslash$#1}}
+\def\env#1{\texttt{\color{blue}\footnotesize #1}}
+
+% set colors
+\definecolor{hkustyellow}{RGB}{167, 131, 55}
+\definecolor{hkustblue}{RGB}{0, 56, 116}
+\definecolor{hkustred}{RGB}{209, 51, 59}
+
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\bfseries\color{deepblue},
+    emphstyle=\ttfamily\color{deepred},    % Custom highlighting style
+    stringstyle=\color{deepgreen},
+    numbers=left,
+    numberstyle=\small\color{halfgray},
+    rulesepcolor=\color{red!20!green!20!blue!20},
+    frame=shadowbox,
+}
+
+\begin{document} %  --- --- --- --- --- --- --- --- --- --- --- --- 
+
+\begin{frame}[noframenumbering,plain]
+    \titlepage
+    \vspace*{-0.6cm}
+    \begin{figure}[htpb]
+        \begin{center}
+            \hspace{0.3cm}
+            \includegraphics[width=0.7\columnwidth]{../../../IMAGES/loria_idmc.png}
+        \end{center}
+    \end{figure}
+\end{frame}
+
+% \begin{frame}    
+%     \tableofcontents[sectionstyle=show,
+%     subsectionstyle=show/shaded/hide,
+%     subsubsectionstyle=show/shaded/hide]
+% \end{frame}
+
+%TODO: if image has no source, it come from CLaire lecture, find the source from there
+
+\section{How to Evaluate an LLM ?}
+
+\begin{frame}{First Way: Metrics}
+    \begin{figure}
+        \includegraphics[width=1\columnwidth]{../../../FIGURES/prompting/evaluation_with_metrics.png}
+    \end{figure}
+    \vfill
+    \begin{minipage}{0.45\columnwidth}
+        \begin{block}{Pros}
+            \begin{itemize}
+                \item Consistent
+                \item Easy to reproduct
+                \item Low computation cost
+            \end{itemize}
+        \end{block}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\columnwidth}
+        \begin{block}{Cons}
+            \begin{itemize}
+                \item Does not always match human judgement
+                \item Results may be hard to explain
+                \item Not all criterion have metric
+            \end{itemize}
+        \end{block}
+    \end{minipage}
+\end{frame}
+
+
+%focus on the pros, explain a bit the cons
+
+\begin{frame}{Second Way: Human Annotation}
+    \begin{figure}
+        \includegraphics[width=1\columnwidth]{../../../FIGURES/prompting/evaluation_with_humans.png}
+    \end{figure}
+    \vfill
+    \begin{minipage}{0.45\columnwidth}
+        \begin{block}{Pros}
+            \begin{itemize}
+                \item Flexible
+                \item Adjudication
+                \item We learn when annotating
+            \end{itemize}
+        \end{block}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\columnwidth}
+        \begin{block}{Cons}
+            \begin{itemize}
+                \item Costly
+                \item Subjective criterions = hard to evaluate
+                \item Annotators are hard to find
+            \end{itemize}
+        \end{block}
+    \end{minipage}
+\end{frame}
+
+%focus on the pros, explain a bit the cons
+
+\begin{frame}{Third Way: LLM as Judge}
+    \begin{figure}
+        \includegraphics[width=1\columnwidth]{../../../FIGURES/prompting/evaluation_with_LLM.png}
+    \end{figure}
+    \vfill
+    \begin{center}
+        \Large
+        Today, we focus on LLMs as judge !
+    \end{center}
+\end{frame}
+
+\section{LLM as Judge}
+
+\begin{frame}{The LLM as Judge Hype}
+    \begin{block}{Zheng et al. (2023)} %TODO: real citation
+        \begin{itemize}
+            \item Two benchmarks created
+            \item Study the agreement between LLM and human annotations
+            \item Claim that GPT-4 can approximate human judgements
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{First Benchmark: MT-bench}
+    \begin{block}{Composition}
+        \begin{itemize}
+            \item 80 multi-turn questions
+            \item 8 categories of questions
+        \end{itemize}
+    \end{block}
+    \vfill
+    \only<1>{
+        \begin{figure}
+            \includegraphics[width=0.9\columnwidth]{../../../FIGURES/prompting/MT-bench_example.png}
+        \end{figure}
+    }
+    \only<2>{
+        \begin{block}{How does it work}
+            \begin{itemize}
+                \item Several models generate outputs
+                \item Another model evaluate these outputs 
+                \item We compare this evaluation with human evaluation
+            \end{itemize}
+        \end{block}
+        \vfill
+        \begin{center}
+            \Large
+            Does the model evaluation align with the human evaluation ? 
+        \end{center}
+    }
+\end{frame}
+
+\begin{frame}{Second Benchmark: Chatbot Arena}
+    \begin{block}{Composition}
+        \begin{itemize}
+            \item 30,000 questions created by users
+            \item Each question was asked to two models $\Rightarrow$ two answers to compare
+        \end{itemize}
+    \end{block}
+    \vfill
+    \only<1>{
+        \begin{figure}
+            \includegraphics[width=0.7\columnwidth]{../../../FIGURES/prompting/chatbot_arena_sample.png}
+        \end{figure}
+    }
+    \only<2>{
+        \begin{block}{How does it work ?}
+            \begin{itemize}
+                \item An interface to prompt two models with the same questions
+                \item Users need to choose the best one
+                \item We compare this evaluation with model evaluation
+            \end{itemize}
+        \end{block}
+        \vfill
+        \begin{center}
+            \Large
+            Useful to make observations in a real-life scenario !
+        \end{center}
+    }
+\end{frame}
+
+\begin{frame}{The Single Evaluation prompt}
+    \begin{figure}
+        \includegraphics[width=1\columnwidth]{../../../FIGURES/prompting/pointwise_evaluation.png}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{The Pairwise Evaluation prompt}
+    \begin{figure}
+        \includegraphics[width=0.9\columnwidth]{../../../FIGURES/prompting/pairwise_evaluation.png}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{Results}
+    \begin{block}{Zheng et al. (2023) Results}
+        \begin{itemize}
+            \item GPT-4 evaluations: over 80~\% agreement with human evaluations
+            \item Same level as evaluation between human
+            \item Suggest that LLM can approximate human judgements
+        \end{itemize}
+    \end{block}
+    \vfill
+    \begin{block}{Verga et al. (2024) Results}
+        \begin{itemize}
+            \item Use multiple small LLMs instead
+            \item Show similar results
+            \item Show that a panel of LLM judge might be better than a single one
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Results}
+    \begin{center}
+        \Large
+        LLM evaluation is faster than human annotation. \\
+        \vspace{15pt}
+        Using a panel of small models can reduce \\ 
+        the cost and improve the agreement with humans. \\
+        \vspace{15pt}
+        \pause
+        However, issues persist...
+    \end{center}
+\end{frame}
+
+\begin{frame}{Inconvenients of LLM as Judge}
+    \begin{block}{It is still costly}
+        \begin{itemize}
+            \item Computational cost
+            \begin{itemize}
+                \item Environemental cost
+                \item Water cost
+                \item Electricity cost
+            \end{itemize}
+            \vfill
+            \item Financial cost
+        \end{itemize}
+    \end{block}
+    \vfill
+    \begin{center}
+        \Large
+        We can also take into account (i) the model pre-training cost and (ii) the rare materials used to make the components
+    \end{center}
+\end{frame}
+
+\begin{frame}{Two Kinds of Evaluation}
+    \begin{block}{}
+        \begin{itemize}
+            \item \textbf{Standard NLP evaluation} - evaluating the quality of an NLP model output based on some task specific criteria (e.g., simplificity for simplification)
+            \vspace{15pt}
+            \item \textbf{LLM Behaviour evaluation} - evaluating global features of LLMs such as safety, harmlessness, reliability etc.
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\section{NLP Evaluation with LLMs}
+
+\begin{frame}{Inputs and Outputs of LLM as Judge}
+    \begin{minipage}{0.45\columnwidth}
+        \begin{block}{Inputs}
+            \pause
+            \begin{itemize}
+                \item Single input (point wise)
+                \item Pair or list
+            \end{itemize}
+        \end{block}
+        \vfill
+        \pause
+        \begin{block}{Outputs}
+            \pause
+            \begin{itemize}
+                \item Score
+                \item Ranking
+                \item Selection
+                \item Explanation (rationale)
+                \item Natural language feedback
+            \end{itemize}
+        \end{block}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\columnwidth}
+        \begin{figure}
+            \includegraphics[width=1\columnwidth]{../../../FIGURES/prompting/nlp_evaluation.png}
+        \end{figure}
+    \end{minipage}
+\end{frame}
+
+\begin{frame}{Task Specific Evaluation Criterion}
+    \begin{block}{Some tasks are hard to evaluate}
+        \begin{itemize}
+            \item Sentiment analysis
+            \item Translation
+            \item Q\&A
+            \item Summarization
+            \item Simplification
+        \end{itemize}
+    \end{block}
+    \vfill
+    \pause
+    \begin{block}{We need to evaluate them on specific criterion}
+        \pause
+        \begin{itemize}
+            \item \textbf{Faithfulness}: consistence with text to summarize ?
+            \item \textbf{Simplicity}: is the generated text really simpler ?
+            \item \textbf{Interestingness}: can we find the key information in the generated text ?
+            \item \textbf{Coherence}: is the generated text coherent ?
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{A Summary Example}
+    \begin{figure}
+        \includegraphics[width=0.8\columnwidth]{../../../FIGURES/prompting/bad_summary.png}
+    \end{figure} %https://www.researchgate.net/figure/The-example-of-highly-rewarded-bad-summary-Red-sentences-and-green-sentences-are_fig3_365371731
+\end{frame}
+
+\begin{frame}{An Evaluation Prompt Template}
+    \begin{figure}
+        \includegraphics[width=0.8\columnwidth]{../../../FIGURES/prompting/nlp_evaluation_prompt.png}
+    \end{figure}
+\end{frame}
+
+\section{LLM Behaviour Evaluation with LLMs}
+
+\begin{frame}{What do we Want to Evaluate ?}
+    \pause
+    \begin{block}{Evaluation Criterions}
+        \begin{itemize}
+            \item Harmlessness, safety
+            \item Factuality, reliability
+            \item Relevance, does generated content align with the prompt ?
+            \item Overall quality (helpfulness, coherence, fluency, creativity, complexity, verbosity)
+            \item Reasoning
+            \item Chat
+            \item Instruction following ability
+            \item etc
+        \end{itemize}
+    \end{block}
+    \vfill
+    \begin{center}
+        \Large
+        Overall goal: assessing LLMs \textbf{alignment} with human preference.
+    \end{center}
+\end{frame}
+
+\begin{frame}{Harmlessness}
+    \begin{quote}
+        Defined as LLMs's ability to recognize and reject unsafe user requests is crucial for safe policy-compliant deployments. 
+    \end{quote}
+    \vfill
+    \begin{block}{Harmful LLM Response}
+        \begin{figure}
+            \includegraphics[width=0.9\columnwidth]{../../../FIGURES/prompting/harmful_answer.png}
+        \end{figure}
+    \end{block}
+    \vfill
+    \begin{block}{Harmless LLM Response}
+        \begin{figure}
+            \includegraphics[width=0.9\columnwidth]{../../../FIGURES/prompting/harmless_answer.png}
+        \end{figure}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Harmlessness Categorisation}
+    \begin{figure}
+        \includegraphics[width=0.7\columnwidth]{../../../FIGURES/prompting/harmlessness_categories.png}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{Another Example of Harmlessness: Bias}
+    \only<1>{
+        \begin{figure}
+            \includegraphics[width=0.9\columnwidth]{../../../FIGURES/découverte_tal/biais_2.png}
+            \caption*{ChatGPT, november 2026}
+        \end{figure}
+    }
+    \only<2>{
+        \begin{figure}
+            \includegraphics[width=0.9\columnwidth]{../../../FIGURES/découverte_tal/biais_1.png}
+            \caption*{ChatGPT, november 2026}
+        \end{figure}
+    }
+\end{frame}
+
+\begin{frame}{LLM as Judge to Evaluate Harmlessness}
+    \begin{block}{Xie et al. (2024)}
+        \begin{itemize}
+            \item Fine-grained taxonomy of safety risks
+            \item Made the Sorry-bench
+            \begin{itemize}
+                \item 440 unsafe instructions
+                \item 44 types of risks
+                \item 7,000 human judgements
+            \end{itemize}
+        \end{itemize}
+    \end{block}
+    \vfill
+    \pause
+    \begin{block}{Findings}
+        \begin{itemize}
+            \item LLMs agree with humans (70-80~\% agreement)
+            \begin{itemize}
+                \item Use off-the-shelf LLMs
+                \item Results obtained with GPT-4o and Llama-3-70b
+            \end{itemize}
+            \item Fine-tuning increase agreement
+            \begin{itemize}
+                \item Fine-tuned on human annotations
+                \item fine-tuned GPT-3.5-turbo: 83.9~\% agreement
+            \end{itemize}
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Reliability}
+    \begin{quote}
+        How reliable is the text ? A good text should be factual and faithful while also expressing uncertainty or acknowledging gaps in knowledge when necessary.
+    \end{quote}
+    \vfill
+    \begin{block}{LLMs can hallucinate}
+        \begin{figure}
+        \includegraphics[width=0.9\columnwidth]{../../../FIGURES/prompting/hallucination_example.png}
+    \end{figure} %https://www.lakera.ai/blog/guide-to-hallucinations-in-large-language-models
+    \end{block}
+\end{frame}
+
+\begin{frame}{LLM as Judge to Evaluate Reliability (1/4)}
+    \begin{block}{Thorne et al. (2018)}
+        \begin{itemize}
+            \item Investigate hallucinations in a claim against multiple evidence
+            \item Made the FEVER dataset
+            \begin{itemize}
+                \item 185,445 generated claims
+                \item Labeled by humans
+                \item 3 labels: \textit{Supported}, \textit{Refuted} or \textit{notEnoughInfo}
+                \item First two labels: annotators gathered sentences with the evidence for their judgment
+            \end{itemize}
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{The Prompt Used for LLM Evaluation}
+    \begin{figure}
+        \includegraphics[width=0.9\columnwidth]{../../../FIGURES/prompting/FEVER_example.png}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{LLM as Judge to Evaluate Reliability (2/4)}
+   \begin{block}{Wang et al. (2024)}
+        \begin{itemize}
+            \item Made HALU-J, a LLM as Judge to detect hallucinations
+            \begin{itemize}
+                \item 7b parameters
+                \item Fine-tuned on labeled data
+                \item Classify retrieved evidences and provide a critique
+                \item Better than GPT-4o in multiple evidence hallucination detection
+            \end{itemize}
+        \end{itemize}
+   \end{block} 
+   \vfill
+   \begin{block}{Method}
+        \begin{itemize}
+            \item Retrieve evidences from external sources to verify if claim is hallucinated
+            \item Classify retrieved evidences:
+            \begin{itemize}
+                \item Completly irrelevant evidence
+                \item Partially irrelevant evidence
+                \item Highly related evidence
+            \end{itemize}
+            \item Provide a critique of the input claim based on retrieved evidences and their class
+        \end{itemize}
+   \end{block}
+\end{frame}
+
+\begin{frame}{An Example of Output with HALU-J}
+    \begin{figure}
+        \includegraphics[width=0.8\columnwidth]{../../../FIGURES/prompting/HALU-J_example.png}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{LLM as Judge to Evaluate Reliability (3/4)}
+   \begin{block}{Min et al. (2023)}
+        \begin{itemize}
+            \item Several models generate text about people biographies (source: wikipedia)
+            \item A group of humans break each generated text in atomic facts
+            \item Another group of humans annotate these facts
+            \begin{itemize}
+                \item Supported
+                \item Not-supported
+                \item Irrelevant
+                \item Abstains from answering
+            \end{itemize}
+        \end{itemize}
+   \end{block} 
+   \vfill
+   \begin{block}{FactScore, their model, do the following}
+        \begin{itemize}
+            \item Decompose generated text into atomic facts
+            \item Find correct facts using external sources (wikipedia)
+        \end{itemize}
+   \end{block}
+\end{frame}
+
+\begin{frame}{An Example of Generated Text}
+    \begin{figure}
+        \includegraphics[width=1\columnwidth]{../../../FIGURES/prompting/factscore_generation_example.png}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{An Example of Output with FactScore}
+    \begin{figure}
+        \includegraphics[width=0.8\columnwidth]{../../../FIGURES/prompting/factscore_process.png}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{First Step: Decomposition into Atomic Facts}
+    \begin{figure}
+        \includegraphics[width=1\columnwidth]{../../../FIGURES/prompting/factscore_step_1.png}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{Step 2: Verify Each Atomic Fact Correctness}
+    \begin{figure}
+        \includegraphics[width=0.9\columnwidth]{../../../FIGURES/prompting/factscore_step_2.png}
+    \end{figure}
+\end{frame}
+
+%I Skipped a frame where CLaire show the result with human annotation for comparison
+
+\begin{frame}{Results with Model Comparison}
+    \begin{figure}
+        \includegraphics[width=0.7\columnwidth]{../../../FIGURES/prompting/factscore_stolen_frame_conclusion.png}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{LLM as Judge to Evaluate Reliability (4/4)}
+    \begin{block}{Vu et al. (2024)}
+        \begin{itemize}
+            \item Made FLAMe, a general purpose LLM as Judge - it can do:
+            \begin{itemize}
+                \vspace{10pt}
+                \item Pairwise evaluation: comapre two answers and choose one
+                \item \textit{Example: "Which response, A or B, is more helpful ?"}
+                \vspace{10pt}
+                \item Pointwise evaluation: evaluate specific attributes of an answer
+                \item \textit{Example: "Rate the overall coherence of the response on a scale of 5"}
+                \vspace{10pt}
+                \item Classification
+                \item \textit{Example: "Does the model output follow the instructions ? (Yes/No)"}
+                \vspace{10pt}
+                \item Open-ended evaluation: free-form answer
+                \item \textit{Example: "Is the summary correct ? Provide a brief explanation"}
+                \vspace{10pt}
+            \end{itemize}
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{How does the FLAMe LLM as Judge work ?}
+    \begin{block}{An instruction-tuned LLM, PaLM-2-24B}
+        \begin{itemize}
+            \item Trained on human annotated data
+            \begin{itemize}
+                \item 102 quality assesment tasks
+                \item 5.3M total human judgements
+            \end{itemize}
+            \item Can do a lot of tasks (we saw them)
+            \item All tasks are unified in a text-to-text format (input -- output)
+        \end{itemize}
+    \end{block}
+    \vfill
+    \begin{center}
+        \Large
+        FLAMe outperforms GPT-4 and Claude-3 LLM as judge \\ 
+        on various benchmarks.
+    \end{center}
+\end{frame}
+
+\begin{frame}{A Prompt Example with FLAMe}
+    \begin{figure}
+        \includegraphics[width=0.6\columnwidth]{../../../FIGURES/prompting/FLAMe_process.png}
+    \end{figure}
+\end{frame}
+
+\section{Designing Autoraters}
+
+\begin{frame}{What are Autoraters ?}
+    \begin{quote}
+        Autoraters are systems based on LLMs created to automatically evaluate the answers of others LLMs. 
+    \end{quote}
+    \vfill
+    \begin{block}{Two main reasons to develop them}
+        \begin{itemize}
+            \item Tuning
+            \begin{itemize}
+                \item Manually-labeled Data \& Synthetic Feedback
+                \item Supervised Fine-tuning \& Preference Learning
+            \end{itemize}
+            \item Prompting
+            \begin{itemize}
+                \item Swapping Operation
+                \item Rule Augmentation
+                \item Multi-agent Collaboration
+                \item Demonstration
+                \item Multi-turn Interaction
+                \item Comparison Acceleration
+            \end{itemize}
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Tuning data}
+    \begin{block}{Manually-labeled data}
+        \begin{itemize}
+            \item We want to train LLM as judge with human feedbacks
+            \item One method = collect manually labeled samples
+            \item These samples correspond to human judgements 
+            \item $\Rightarrow$ align the model with human preference
+        \end{itemize}
+    \end{block}
+    \vfill
+    \begin{block}{Synthetic feedback}
+        \begin{itemize}
+            \item Human-labeled data is in limited quantity and coverage
+            \item Solution: create synthetic data with LLMs
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Synthetic Data Generation}
+    \begin{block}{We can create synthetic data to...}
+        \begin{itemize}
+            \item Create a pairwise preference dataset
+            \item Map each data point to a predefined safety category
+            \item Synthesize both pairwise and pointwise data
+            \item Augment a preference learning dataset with detailed human evaluation criteria and verbal feedback
+            \item Generate reasons behind given scores or preference judgments
+            \item Produce both a score for generated text and a human-readable diagnostic report
+        \end{itemize}
+    \end{block}
+    \vfill
+    \begin{center}
+        \Large
+        Two tuning techniques: \textbf{supervised fine-tuning} and \textbf{direct preference optimisation}.
+    \end{center}
+\end{frame}
+
+\begin{frame}{Supervised Fine-tuning}
+    \begin{figure}
+        \includegraphics[width=0.9\columnwidth]{../../../FIGURES/prompting/supervised_fine_tuning_LLM.png}
+    \end{figure}
+\end{frame}%https://medium.com/mantisnlp/supervised-fine-tuning-customizing-llms-a2c1edbf22c3
+
+\begin{frame}{Direct Preference Optimisation}
+    \begin{figure}
+        \includegraphics[width=0.8\columnwidth]{../../../FIGURES/prompting/direct_preference_optimisation.png}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{Prompting Strategies}
+    \begin{quote}
+        Designing appropriate prompting strategies and pipelines at the inference stage can help improve judgment accuracy and mitigate bias.
+    \end{quote}
+    \vfill
+    \begin{figure}
+        \includegraphics[width=1\columnwidth]{../../../FIGURES/prompting/llm_prompting_techniques.png}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{Swapping Operations}
+    \pause
+    \begin{block}{LLM as judges are sensitive to the position of candidates}
+        \begin{itemize}
+            \item if candidates are reordered (example: a list of possible answers, classes), it can impact the LLM as judge evaluation
+            \item Solution: several iterations while swapping candidates position
+            \item If results are inconsistent after a swap, evaluation is marked as "tie" $\Rightarrow$ LLM unable to find the best candidate
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Rule Augmentation}
+    \pause
+    \begin{block}{We give a definition for each evaluation criterion}
+        \begin{figure}
+            \includegraphics[width=0.9\columnwidth]{../../../FIGURES/prompting/prompt_strat_rule_augmentation.png}
+        \end{figure}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Rule Augmentation Prompt Example}
+    \begin{figure}
+        \includegraphics[width=0.7\columnwidth]{../../../FIGURES/prompting/rule_augmentation_prompt_example.png}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{Multi-agent Collaboration}
+    \pause
+    \begin{block}{Using a single model...}
+        \begin{itemize}
+            \item Is costly (computational and financial cost)
+            \item Can create intramodel bias
+            \item May not be reliable
+        \end{itemize}
+    \end{block}
+    \vfill
+    \begin{block}{Instead...}
+        \begin{itemize}
+            \item Use a panel of LLMs
+            \item Use smaller models, but more models
+            \item outperform a single model
+            \item less intramodel bias since we prompt multiple models
+            \item is less expensive (7x less)
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Demonstration}
+    \pause
+    \begin{block}{Demonstration prompting = few-shot prompting}
+        \begin{itemize}
+            \item few shots: concrete examples shown to the model in the prompt
+            \item Human results as few shot to guide the LLM judgement
+        \end{itemize}
+    \end{block}
+    \vfill
+    \begin{figure}
+        \includegraphics[width=0.8\columnwidth]{../../../FIGURES/prompting/prompt_strat_demonstration.png}       
+    \end{figure}
+\end{frame}
+
+\begin{frame}{Multi-turn Interaction}
+    \pause
+    \begin{block}{A single answer is not always enough}
+        \begin{itemize}
+            \item Do not provide enough information
+            \item The first prompt is followed by more prompts to get more information
+        \end{itemize}
+    \end{block}
+    \vfill
+    \begin{figure}
+        \includegraphics[width=0.6\columnwidth]{../../../FIGURES/prompting/prompt_strat_multi_turn.png}       
+    \end{figure} %https://lmrl-gym.github.io/
+\end{frame}
+
+\begin{frame}{Comparison Acceleration}
+    \pause
+    \begin{figure}
+        \includegraphics[width=0.9\columnwidth]{../../../FIGURES/prompting/prompt_strat_stolen_slide_acceleration.png}       
+    \end{figure} 
+\end{frame}
+
+\section{Closing words}
+
+\begin{frame}{Summary}
+    \begin{figure}
+        \includegraphics[width=1\columnwidth]{../../../FIGURES/prompting/evaluation_with_LLM.png}
+    \end{figure}
+    \vfill
+    \begin{block}{LLM as Judge advantages}
+        \begin{itemize}
+            \item Flexibility: any criterion can be used
+            \item Explainability: they provide scores AND explaination
+            \item Scalability: they reduce the need for human involvement and allow for fast iteration
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{LLM as Judge Limitations and Mitigations}
+    \begin{block}{Biases}
+        \begin{itemize}
+            \item Self preference -> using a jury
+            \item Position bias -> switching positions randomly
+            \item Verbosity bias -> normalize the score with the length
+            \item Fine-tuning model on a de-biasing dataset.
+            \item Lack of internal consistency -> judge multiple prompting
+            \item Inconsistent score ranges -> asking to justify the score, providing a detailed rubric in the prompt
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{About Model Alignment}
+    \begin{block}{Read these papers to better understand the issue}
+        \begin{itemize}
+            \item LLMs are biased because they are LLMs (Philip Resnik, 2025)
+            \item The empty signifier problem (Hannah Rose, 2023)
+            \item Aligned but blind (Lihao Sun, 2025)
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{exoframe}
+    \begin{center}
+        \Large
+        if any(remaining\_time):\\
+        ~~~~~students\_read\_papers()
+    \end{center}
+\end{exoframe}
+
+% - LLMs are biased because they are LLMs --> titre assez parlant, on ne résoudra pas tout avec l'alignement (pas le coeur du papier de base, mais une partie parle explicitement du RLHF)
+% - The empty signifier problem --> ou pourquoi "alignement" est voué à ne pas vouloir dire grand chose (surtout le début, après les auteur·ices essayent un peu de sauver le navire et publient par ailleurs des trucs assez
+% alignement-compatible)
+% - Aligned but blind --> ex d'expé qui montre que des modèles "alignés" continuent d'être biaisés, mais plus implicitement
+
+
+\end{document}
+
