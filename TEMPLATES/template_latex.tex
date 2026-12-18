@@ -1,0 +1,89 @@
+\documentclass[serif, aspectratio=169]{beamer}
+
+% If the lecture is about programmation
+\RequirePackage{minted2}
+
+% UTF-8 font
+\usepackage[T1]{fontenc} 
+\usepackage[utf8]{inputenc}
+
+% "http://faq.ktug.org/wiki/uploads/MathFonts.pdf"
+\usepackage{fourier}
+
+% Main packages
+\usepackage{hyperref}
+\usepackage{latexsym}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{multicol}
+\usepackage{booktabs}
+\usepackage{calligra}
+\usepackage{graphicx}
+\usepackage{pstricks}
+\usepackage{listings}
+\usepackage{stackengine}
+\usepackage{lipsum}
+
+% Style of the slides
+\xdefinecolor{mainColor}{RGB}{50, 100, 50}
+\xdefinecolor{secondColor}{RGB}{228,228,228}
+\usepackage{../../../TEMPLATES/template_style}
+
+% Additionnal Packages
+\usepackage{caption}    % for subfigures
+\usepackage{subcaption} % for subfigures
+\usepackage{ragged2e}
+\usepackage{booktabs}
+\usepackage{makecell}
+\usepackage{colortbl}
+\usepackage{multirow}
+\usepackage{tcolorbox}
+\usepackage{href-ul}
+
+% For bibliography
+\usepackage{cite}
+\usepackage[sort,authoryear]{natbib}
+
+% Highlights and colors
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\bfseries\color{deepblue},
+    emphstyle=\ttfamily\color{deepred},    % Custom highlighting style
+    stringstyle=\color{deepgreen},
+    numbers=left,
+    numberstyle=\small\color{halfgray},
+    rulesepcolor=\color{red!20!green!20!blue!20},
+    frame=shadowbox,
+}
+
+% "\hfill *" in frame title => use the whiteboard here !
+
+% Main informations
+
+\author{Julien Bezançon}
+
+\title{The title}
+\subtitle{The subtitle}
+
+\institute{
+    julien.bezancon@univ-lorraine.fr \\ 
+    \url{https://julienbez.github.io}
+}
+
+\date{The date}
+
+\begin{document} 
+
+% Title page
+\begin{frame}[noframenumbering,plain]
+    \titlepage
+    \vspace*{-0.6cm}
+    \begin{figure}[htpb]
+        \begin{center}
+            \hspace{0.3cm}
+            \includegraphics[width=0.7\columnwidth]{../../../IMAGES/loria_idmc.png}
+        \end{center}
+    \end{figure}
+\end{frame}
+
+\end{document}

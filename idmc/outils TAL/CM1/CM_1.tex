@@ -1,0 +1,153 @@
+\documentclass[serif, aspectratio=169]{beamer}
+%\documentclass[serif]{beamer}  % for 4:3 ratio
+
+\usepackage[T1]{fontenc} 
+\usepackage[utf8]{inputenc}
+\usepackage{fourier} % see "http://faq.ktug.org/wiki/uploads/MathFonts.pdf" for other options
+\usepackage{hyperref}
+\usepackage{latexsym,amsmath,xcolor,multicol,booktabs,calligra}
+\usepackage{graphicx,pstricks,listings,stackengine}
+\usepackage{lipsum}
+\usepackage{../../../TEMPLATES/template_style}
+
+%imports customs%
+\usepackage{caption}    % for subfigures
+\usepackage{subcaption} % for subfigures
+\usepackage{ragged2e}
+\usepackage{booktabs,makecell}
+\usepackage{colortbl}
+\usepackage{multirow}
+\usepackage{cite}
+\usepackage{tcolorbox}
+\usepackage[sort,authoryear]{natbib}
+
+\author{Julien Bezançon}
+
+\title{Découverte du Traitement Automatique des Langues}
+\subtitle{CM 1~: Bienvenue et introduction}
+
+\institute{julien.bezancon@univ-lorraine.fr / \url{https://julienbez.github.io}}
+
+\date{}
+
+% defs
+\def\cmd#1{\texttt{\color{red}\footnotesize $\backslash$#1}}
+\def\env#1{\texttt{\color{blue}\footnotesize #1}}
+
+% set colors
+\definecolor{hkustyellow}{RGB}{167, 131, 55}
+\definecolor{hkustblue}{RGB}{0, 56, 116}
+\definecolor{hkustred}{RGB}{209, 51, 59}
+
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\bfseries\color{deepblue},
+    emphstyle=\ttfamily\color{deepred},    % Custom highlighting style
+    stringstyle=\color{deepgreen},
+    numbers=left,
+    numberstyle=\small\color{halfgray},
+    rulesepcolor=\color{red!20!green!20!blue!20},
+    frame=shadowbox,
+}
+
+\begin{document} %  --- --- --- --- --- --- --- --- --- --- --- --- 
+
+\begin{frame}[noframenumbering,plain]
+    \titlepage
+    \vspace*{-0.6cm}
+    \begin{figure}[htpb]
+        \begin{center}
+            \hspace{0.3cm}
+            \includegraphics[width=0.7\columnwidth]{../../../IMAGES/loria_idmc.png}
+        \end{center}
+    \end{figure}
+\end{frame}
+
+% \begin{frame}    
+%     \tableofcontents[sectionstyle=show,
+%     subsectionstyle=show/shaded/hide,
+%     subsubsectionstyle=show/shaded/hide]
+% \end{frame}
+
+\section{Avant de commencer...}
+
+\begin{frame}{Moi} %Julien Bezançon
+
+    % \begin{figure}
+    %     \includegraphics[width=0.5\columnwidth]{../../../FIGURES/photos/profile_thug.jpeg}
+    % \end{figure}
+
+    \begin{minipage}{0.45\columnwidth}
+        \begin{figure}
+            \includegraphics[width=0.7\columnwidth]{../../../FIGURES/photos/profile_thug.jpeg}
+        \end{figure}
+    \end{minipage}
+    \begin{minipage}{0.45\columnwidth}
+        \begin{block}{Vous me verrez aussi en...}
+            \vspace{5pt}
+            \begin{itemize}
+                \item Data Storage and Retrieval \hfill M1
+                \item Prompt Engineering \hfill M2
+                \item Software Projects \hfill M2
+                \item Written Corpora \hfill M2
+                \item Lexicology \hfill M2
+            \end{itemize}
+        \end{block}
+    \end{minipage}
+\end{frame}
+
+\begin{frame}{Ce cours} %-- 8 weeks, 4 hours a week
+    \begin{block}{10 cours magistraux sur le Traitement Automatique des Langues (TAL)}
+        \begin{itemize}
+            \item Le TAL~: c'est quoi ?
+            \item Les langues naturelles comme données
+            \item Les grandes approches du TAL
+            \item Traiter et représenter des données langagières
+            \item Le TAL dans notre société
+        \end{itemize}
+    \end{block}
+    \begin{block}{Mode d'évaluation}
+        \begin{itemize}
+            \item Participation orale (10~\%) 
+            \item Examen final (90~\%)
+            \item Peut-être un TD évalué...
+        \end{itemize}
+    \end{block}
+    \hfill \textbf{Examen final~: ???}
+\end{frame}
+
+\begin{frame}{Les travaux dirigés}
+    \begin{block}{Deux intervenantes (pas moi !)}
+        \begin{itemize}
+            \item Clémentine Bleuze (clementine.bleuze@univ-lorraine.fr)
+            \item Iglika Nikolova-Stoupak (iglika.nikolova-stoupak@univ-lorraine.fr)
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Références de ce cours}
+    \begin{itemize}
+        \item Gaël Lejeune (gael.lejeune@sorbonne-universite.fr)
+        \begin{itemize}
+            \item cours d'ingénierie des langues
+        \end{itemize}
+        \vspace{10pt}
+        \item Xavier Tannier (xavier.tannier@sorbonne-universite.fr)
+        \begin{itemize}
+            \item cours d'introduction au TAL\footnote{\url{https://etal2023.lis-lab.fr/programme/}}
+        \end{itemize}
+        \vspace{10pt}
+        \item Karën Fort (karen.fort@univ-lorraine.fr)
+        \begin{itemize}
+            \item cours et travail sur l'éthique
+        \end{itemize}
+        \vspace{10pt}
+        \item Anne-Laure Ligozat (anne-laure.ligozat@lisn.fr)
+        \begin{itemize}
+            \item travail sur l'impact environnemental du numérique
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+
+\end{document}

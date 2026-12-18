@@ -11,8 +11,8 @@
 \newcommand{\frameofframes}{/}
 \newcommand{\setframeofframes}[1]{\renewcommand{\frameofframes}{#1}}
 
-\setbeamercolor{section in foot}{fg=white, bg=hkustblue}
-\setbeamercolor{subsection in foot}{fg=hkustblue, bg=LightGrey}
+\setbeamercolor{section in foot}{fg=white, bg=mainColor}
+\setbeamercolor{subsection in foot}{fg=mainColor, bg=secondColor}
 
 \beamertemplatenavigationsymbolsempty
 \setbeamertemplate{footline}[frame number]
@@ -21,11 +21,9 @@
 
 %\useoutertheme{default}
 %\useinnertheme[shadow=true]{rounded}
-\xdefinecolor{LightGrey}{RGB}{228,228,228}
-\xdefinecolor{hkustblue}{RGB}{0,22,65} 
-\setbeamercolor{footline}{bg=hkustblue}
-\setbeamercolor{frametitle}{bg=hkustblue,fg=white}
-\setbeamercolor{title}{bg=hkustblue}
+\setbeamercolor{footline}{bg=mainColor}
+\setbeamercolor{frametitle}{bg=mainColor,fg=white}
+\setbeamercolor{title}{bg=mainColor}
 \setbeamerfont{frametitle}{size=\large}
 %\setbeamertemplate{navigation symbols}{}
 \setbeamertemplate{bibliography item}[text]
@@ -39,7 +37,7 @@
 \setbeamercolor{titlelike}{parent=palette primary}
 
 %% try
-\setbeamercolor*{block title example}{use={normal text,example text},bg=white,fg=hkustblue}
+\setbeamercolor*{block title example}{use={normal text,example text},bg=white,fg=mainColor}
 \setbeamercolor{fine separation line}{}
 \setbeamercolor{item projected}{fg=white}
 \setbeamercolor{palette sidebar primary}{use=normal text,fg=normal text.fg}
@@ -50,11 +48,12 @@
 \setbeamercolor{section in sidebar}{fg=brown}
 \setbeamercolor{section in sidebar shaded}{fg=grey}
 \setbeamercolor{separation line}{}
-\setbeamercolor{sidebar}{bg=hkustblue}
+\setbeamercolor{sidebar}{bg=mainColor}
 \setbeamercolor{sidebar}{parent=palette primary}
-\setbeamercolor{structure}{fg=hkustblue}
+\setbeamercolor{structure}{fg=mainColor}
 \setbeamercolor{subsection in sidebar}{fg=brown}
 \setbeamercolor{subsection in sidebar shaded}{fg=grey}
+
 \AtBeginSection[]{
 	\begin{frame}
 		\tableofcontents[sectionstyle=show/shaded,subsectionstyle=show/shaded/hide,subsubsectionstyle=show/shaded/hide]
@@ -69,40 +68,39 @@
 \mode
 <all>
 
+
 \newcommand\nothing{}
 \newcommand{\bs}{\textbackslash}
 
+
 \newcommand*{\wordbox}[1]{\framebox{\strut #1}}
 
-% Command Line Interface
-\newenvironment{CLI}
-    {
-    \noindent
-    \ttfamily 
-    \footnotesize
-    \begin{tcolorbox}[colback=gray!150,colframe=black]
-    \color{white}
-    \begin{tabular}{p{13.5cm}}
-    }
-    { 
-    \end{tabular}
-    \end{tcolorbox}
-    }
 
 % Exercice environment
 \newenvironment{exoframe}
     {
-    \setbeamercolor{background canvas}{bg=hkustblue}
+    \setbeamercolor{background canvas}{bg=mainColor}
     \renewcommand\thefootnote{\textcolor{white}{\arabic{footnote}}}
     \color{white}
     \setbeamercolor{structure}{fg=white}
+    \setbeamercolor{normal text}{fg=white}
+    \setbeamercolor{itemize/enumerate body}{fg=white}
+    \setbeamercolor{itemize/enumerate subbody}{fg=white}
+    \setbeamercolor{itemize/enumerate subsubbody}{fg=white}
     \begin{frame}
     }
     {
     \end{frame}
     }
 
+
 % Python code IDE
-\newenvironment{pythoncode}
-    {\hrule\VerbatimEnvironment\begin{minted}[escapeinside=\$\$]{python}}
+\newenvironment{python}
+    {\hrule\VerbatimEnvironment\begin{minted}[escapeinside=\$\$,autogobble,linenos]{python}}
+    {\end{minted}\hrule\hfill}
+
+
+% Console code IDE
+\newenvironment{console}
+    {\hrule\VerbatimEnvironment\begin{minted}[escapeinside=\$\$,autogobble,linenos]{console}}
     {\end{minted}\hrule\hfill}

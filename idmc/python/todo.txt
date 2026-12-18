@@ -12,3 +12,4 @@
     - evaluate TDs before big recaps 
 
 - CM7 second part (cochonneries en Python) worked well, do more of it during CM ?
+- CM6 : le faire plus tot + j'ai refait dans le CM1 de data science une grosse partie

@@ -1,0 +1,411 @@
+\documentclass[serif, aspectratio=169]{beamer}
+
+% If the lecture is about programmation
+\RequirePackage{minted2}
+
+% UTF-8 font
+\usepackage[T1]{fontenc} 
+\usepackage[utf8]{inputenc}
+
+% "http://faq.ktug.org/wiki/uploads/MathFonts.pdf"
+\usepackage{fourier}
+
+% Main packages
+\usepackage{hyperref}
+\usepackage{latexsym}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{multicol}
+\usepackage{booktabs}
+\usepackage{calligra}
+\usepackage{graphicx}
+\usepackage{pstricks}
+\usepackage{listings}
+\usepackage{stackengine}
+\usepackage{lipsum}
+
+% Style of the slides
+\xdefinecolor{mainColor}{RGB}{150, 39, 82}
+\xdefinecolor{secondColor}{RGB}{228,228,228}
+\usepackage{../../../TEMPLATES/template_style}
+
+% Additionnal Packages
+\usepackage{caption}    % for subfigures
+\usepackage{subcaption} % for subfigures
+\usepackage{ragged2e}
+\usepackage{booktabs}
+\usepackage{makecell}
+\usepackage{colortbl}
+\usepackage{multirow}
+\usepackage{tcolorbox}
+\usepackage{href-ul}
+
+% For bibliography
+\usepackage{cite}
+\usepackage[sort,authoryear]{natbib}
+
+% Highlights and colors
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\bfseries\color{deepblue},
+    emphstyle=\ttfamily\color{deepred},    % Custom highlighting style
+    stringstyle=\color{deepgreen},
+    numbers=left,
+    numberstyle=\small\color{halfgray},
+    rulesepcolor=\color{red!20!green!20!blue!20},
+    frame=shadowbox,
+}
+
+% "\hfill *" in frame title => use the whiteboard here !
+
+% Main informations
+
+\author{Julien Bezançon}
+
+\title{UE 803 - Data Science}
+\subtitle{CM 1~: Welcome and Introduction}
+
+\institute{
+    julien.bezancon@univ-lorraine.fr \\ 
+    \url{https://julienbez.github.io}
+}
+
+\date{}
+
+\begin{document} 
+
+% Title page
+\begin{frame}[noframenumbering,plain]
+    \titlepage
+    \vspace*{-0.6cm}
+    \begin{figure}[htpb]
+        \begin{center}
+            \hspace{0.3cm}
+            \includegraphics[width=0.7\columnwidth]{../../../IMAGES/loria_idmc.png}
+        \end{center}
+    \end{figure}
+\end{frame}
+
+\section{Before we start...}
+
+\begin{frame}{About me}
+    \begin{minipage}{0.45\columnwidth}
+        \begin{figure}
+            \includegraphics[width=0.7\columnwidth]{../../../FIGURES/photos/profile_thug.jpeg}
+        \end{figure}
+    \end{minipage}
+    \pause
+    \begin{minipage}{0.45\columnwidth}
+        \begin{block}{You will see me in...}
+            \vspace{5pt}
+            \begin{itemize}
+                \item Prompt Engineering \hfill M2
+                \item Software Projects \hfill M2
+                \item Written Corpora \hfill M2
+                \item Phraseology \hfill M2
+            \end{itemize}
+        \end{block}
+    \end{minipage}
+\end{frame}
+
+\begin{frame}{About this course}
+    \begin{block}{5 lectures (CM), each one followed by a practical session (TD)}
+        \begin{itemize}
+            \item 
+        \end{itemize}
+    \end{block}
+    \pause
+    \vfill
+    \begin{block}{Evaluation mode}
+        \begin{itemize}
+            \item 
+        \end{itemize}
+    \end{block}
+    \vfill
+    \hfill \textbf{Final exam~: ???}
+\end{frame}
+
+\begin{frame}{About the practical sessions}
+    \begin{block}{For each practical session...}
+        \begin{itemize}
+            \item Download the notebook on Arche
+            \item Complete it and put it back on Arche
+            \item 3 random practical sessions will be graded
+            \item the worst grade \textit{can} be removed
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\section{What is data science ?}
+
+\begin{frame}{A definition}
+    \pause
+    \begin{block}{Wikipedia Definition}
+        \begin{tcolorbox}
+            Data science is an interdisciplinary field that uses methods and systems to extract knowledge from noisy, structured, or unstructured data.
+        \end{tcolorbox}
+    \end{block}
+    \vfill
+    \begin{center}
+        \Large
+        Data science is \textbf{interdisciplinar}. \\
+        Data science is used to \textbf{extract knowledge} from data.
+    \end{center}
+\end{frame}
+
+\begin{frame}{A short history}
+    \begin{figure}
+        \includegraphics[width=1\columnwidth]{../../../FIGURES/data_science/data_science_chronology.png}
+        \caption*{Source: Héizel Vázquez on Medium}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{An even shorter history}
+    \begin{itemize}
+        \item 1962: John Turkey creates the field of \textit{data anlysis}
+        \item 2002: The \textit{Data Science Journal} is launched
+    \end{itemize}
+    \vfill
+    \begin{figure}
+        \includegraphics[width=0.9\columnwidth]{../../../FIGURES/data_science/data_science_chronology_reduced.png}
+        \caption*{Source: Sriram on upGrad}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{Goals of data science}
+    \begin{minipage}{0.35\columnwidth}
+        \begin{figure}
+            \includegraphics[width=1\columnwidth]{../../../FIGURES/data_science/data_science_diagram.png}
+        \end{figure}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.55\columnwidth}
+        \begin{block}{Goals}
+            \begin{itemize}
+                \item Explore data
+                \item Analyze things
+                \item Predict things
+            \end{itemize}
+        \end{block}
+        \vfill
+        \begin{block}{How ?}
+            \begin{itemize}
+                \item Statistics (find patterns)
+                \item Computer science (scale up the process)
+                \item Domain knowledge (interpret the output)
+            \end{itemize}
+        \end{block}
+    \end{minipage}
+\end{frame}
+
+\begin{exoframe}
+    \begin{center}
+        \Large
+        According to you, what are the main steps of data analysis ?
+    \end{center}
+\end{exoframe}
+
+\begin{frame}{Classical workflow of data analysis \hfill *}
+    \begin{itemize}
+        \item Data collection
+        \item Data cleaning and visualization
+        \vspace{10pt}
+        \item Knowledge extraction
+        \item Knowledge exploration / prediction
+        \vspace{10pt}
+        \item Evaluation
+    \end{itemize}
+    \vfill
+    \pause
+    \begin{center}
+        \Large
+        Our Goal: to learn how to perform each step.
+    \end{center}
+\end{frame}
+
+% Exposé oral: process des données avec des chats et des chiens
+
+\section{Setting up Python}
+
+\begin{frame}{What is Python ?}
+    \begin{block}{Python is a programming language}
+        \begin{itemize}
+            \item Who ? Guido Rossum, a.k.a the \textit{Benevolent Dictator for Life}
+            \item Why ? He wanted a hobby during christmas
+            \item The name ? A reference to Monty Python's \textit{Flying Circus}
+        \end{itemize}
+    \end{block}
+    \vfill
+    \begin{block}{Python is an ongoing project}
+        \begin{itemize}
+            \item Python 1: 1994
+            \item Python 2: 2000
+            \item Python 3: 2008
+            \vspace{10pt}
+            \item As of today: Python 3.14.7
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{exoframe}
+    \begin{center}
+        \Large
+        How many of you have Python installed ? \\
+        \vspace{15pt}
+        \pause
+        What can you use to write a Python script ?
+    \end{center}
+\end{exoframe}
+
+\begin{frame}{3 options \hfill *}
+    \begin{itemize}
+        \item In an interactive interpreter (console)
+        \item In a source file (.py file)
+        \item In an integrated development environment (IDE)
+    \end{itemize}
+    \vfill
+    \begin{center}
+        \Large
+        Some good IDE: \\ 
+        VSCodium, PyCharm, Jupyter-Notebook...
+    \end{center}
+\end{frame}
+
+\begin{frame}{A quick overview}
+    \begin{block}{Main advantages}
+        \begin{itemize}
+            \item Python is easy and interactive
+            \item Python is maintened by a large and active community
+        \end{itemize}
+    \end{block}
+    \vfill
+    \begin{block}{Limitations}
+        \begin{itemize}
+            \item Python is not backward compatible $\Rightarrow$ older code might crash
+            \item Python is very heterogeneous $\Rightarrow$ lots of incompatibilities
+            \item \textbf{Solution}: use virtual environments
+        \end{itemize}
+    \end{block}
+    \vfill
+    \hfill \textbf{If needed, take a look at my \href{https://julienbez.github.io/pages/teaching.html}{Python class}}
+\end{frame}
+
+\begin{frame}{What is a Python virtual environment ?}
+    \begin{block}{From W3School}
+        \begin{tcolorbox}
+        A virtual environment in Python is an isolated environment on your computer, where you can run and test your Python projects.
+        \end{tcolorbox}
+    \end{block}
+    \vfill
+    \begin{center}
+        \Large
+        Python virtual environments (venv) allow you to manage projects \\ 
+        which have different Python configurations.
+    \end{center}
+\end{frame}
+
+\begin{frame}[fragile]{How does a venv works ?}
+    \begin{figure}
+        \includegraphics[width=0.55\columnwidth]{../../../FIGURES/python/python_venv.png}
+        \caption*{Source: \url{https://www.python-engineer.com/}}
+    \end{figure}
+\end{frame}
+
+\begin{frame}[fragile]{Venv cheatsheet (Python + pip) \hfill *}
+    \begin{block}{How to create a venv}
+        \vspace{5pt}
+        \begin{console}
+            python -m venv venv_name
+            source venv_name/bin/activate
+        \end{console}
+    \end{block}
+    \vfill
+    \begin{block}{How to use jupyter-notebook with this venv}
+        \vspace{5pt}
+        \begin{console}
+            pip install ipykernel
+            python -m ipykernel install
+        \end{console}
+    \end{block}
+\end{frame}
+
+\begin{frame}[fragile]{Venv cheatsheet (uv)}
+    \begin{block}{How to create a venv}
+        \vspace{5pt}
+        \begin{console}
+            cd my_project 
+            uv init
+        \end{console}
+    \end{block}
+    \vfill
+    \begin{block}{How to use jupyter-notebook with this venv}
+        \vspace{5pt}
+        \begin{console}
+            uv add jupyter
+            uv run jupyter notebook
+        \end{console}
+    \end{block}
+\end{frame}
+
+\begin{frame}[fragile]{Venv cheatsheet (conda)}
+    \begin{block}{How to create a venv}
+        \vspace{5pt}
+        \begin{console}
+            conda create --name venv_name
+            conda activate venv_name
+        \end{console}
+    \end{block}
+    \vfill
+    \begin{block}{How to use jupyter-notebook with this venv}
+        \vspace{5pt}
+        \begin{console}
+            conda install jupyter
+            jupyter notebook
+        \end{console}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Useful documentations}
+    \begin{block}{Python + pip}
+        \begin{itemize}
+            \item \href{https://pip.pypa.io/en/stable/index.html}{The official pip documentation}
+            \item \href{https://linuxize.com/cheatsheet/pip/}{A more complete cheatsheet}
+        \end{itemize}
+    \end{block}
+    \vfill
+    \begin{block}{uv}
+        \begin{itemize}
+            \item \href{https://docs.astral.sh/uv/}{The official uv documentation}
+            \item \href{https://mathspp.com/blog/uv-cheatsheet}{A more complete cheatsheet}
+        \end{itemize}
+    \end{block}
+    \vfill
+    \begin{block}{conda}
+        \begin{itemize}
+            \item \href{https://docs.conda.io/en/latest/}{The official conda documentation}
+            \item \href{https://docs.conda.io/projects/conda/en/latest/user-guide/cheatsheet.html}{A more complete cheatsheet}
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Using the default environment is BAD}
+    \begin{block}{Library compatibilities issues}
+        \begin{itemize}
+            \item Two libraries have common dependencies - but in different versions
+            \item You WILL end up re-installing everything
+        \end{itemize}
+    \end{block}
+    \begin{block}{Reproductibility issues}
+        \begin{itemize}
+            \item You want to upload your code with mandatories libraries
+            \item You want to list each library and the version used - as well as their dependencies
+        \end{itemize}
+    \end{block}
+    \vfill
+    \begin{center}
+        \Large
+        Most of the time, you won't even realize there is an issue !
+    \end{center}
+\end{frame}
+
+\end{document}
